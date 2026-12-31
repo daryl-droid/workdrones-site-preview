@@ -24,6 +24,14 @@ Commit the regenerated HTML files as well. This updates the static fallback text
 
 If the product is later presented entirely as the company's own product, review the sentences in build.py that describe the relationship with the manufacturer. The About page photo also shows the manufacturer's physical marking. File names such as kf-150pro.html remain unchanged so existing links continue to work.
 
+## English and Simplified Chinese
+
+English pages are generated in the repository root. Simplified Chinese pages are generated in **zh/**. Both versions use the same single configuration file, **js/config.js**. Top-level values apply to English; the **zh** object supplies the corresponding Simplified Chinese values. If a key is omitted from **zh**, the top-level value is used.
+
+Running **python3 build.py** builds both languages. Chinese translations are stored in **translations/zh.json**, keyed by the original English text. If you add or change English text in **build.py**, add or update its Chinese translation there. The build stops and reports any missing translation.
+
+Each page has an EN / 中文 switch linking to the same page in the other language.
+
 ## Edit page content
 
 Page templates are in build.py. Edit that file and run python3 build.py. Use tokens such as {{BRAND_NAME}}, {{PRODUCT_NAME}}, and {{MANUFACTURER}} for configurable names. Do not edit the generated HTML directly, because the next build overwrites it.

@@ -86,3 +86,9 @@ Brief figures that match the older KF-150, not the KF-150Pro, and are not publis
 - Transport Canada, Get permission for special drone operations - Medium and high-complexity: https://tc.canada.ca/en/aviation/drone-safety/drone-pilot-licensing/get-permission-special-drone-operations/higher-risk-environments
 
 The Knowledge Hub categories on knowledge.html are short summaries; most detailed guides, FAQs, and manual downloads have not yet been published.
+
+## Simplified Chinese version
+
+The ten pages under **zh/** use the same media files as the corresponding English pages.
+
+The Chinese manufacturer name **中测航空** is taken from Daryl's photo **IMG_2780.JPG**, which shows **中测航空 / ZHONG CE HANG KONG** printed on the aircraft itself (img/kf150pro-zhongce-cover.jpg).

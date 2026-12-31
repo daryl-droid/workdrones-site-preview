@@ -9,5 +9,15 @@ window.SITE_CONFIG = {
   "MANUFACTURER": "Zhongce Aviation",
   "CONTACT_EMAIL": "sales@westernworkdrones.ca",
   "DEALER_NAME": "Western Work Drones",
-  "DEALER_EMAIL": "sales@westernworkdrones.ca"
+  "DEALER_EMAIL": "sales@westernworkdrones.ca",
+  "zh": {
+    "BRAND_NAME": "Work Drones",
+    "COMPANY_NAME": "Work Drones Inc.",
+    "PRODUCT_NAME": "KF-150Pro",
+    "PRODUCT_LINE": "KF",
+    "MANUFACTURER": "中测航空",
+    "CONTACT_EMAIL": "sales@westernworkdrones.ca",
+    "DEALER_NAME": "Western Work Drones",
+    "DEALER_EMAIL": "sales@westernworkdrones.ca"
+  }
 };

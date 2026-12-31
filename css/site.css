@@ -396,3 +396,47 @@ footer a:hover{color:#fff}
  .nav>li>a,.nav-toggle{padding-left:6px;padding-right:6px;font-size:.78rem}
  .nav .nav-action>a{margin-left:4px;padding-left:12px;padding-right:12px}
 }
+
+.header-tools{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.lang-switch{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 11px;border:1px solid rgba(255,255,255,.28);border-radius:100px;background:rgba(0,0,0,.25);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:.78rem;white-space:nowrap}
+.lang-switch a{color:#a9adb2;padding:3px 1px}
+.lang-switch a[aria-current="true"],.lang-switch a:hover{color:#fff}
+.lang-switch a[aria-current="true"]{font-weight:700}
+.lang-switch>span{color:#777c82}
+@media(min-width:1000px){
+ .header-tools{margin-left:4px}
+ .nav{margin-left:auto}
+}
+@media(min-width:1000px) and (max-width:1279px){
+ .navwrap{gap:10px}
+ .brand{font-size:.85rem;gap:7px}
+ .lang-switch{padding:4px 8px;gap:3px}
+}
+
+html[lang="zh-Hans"] body,
+html[lang="zh-Hans"] button,
+html[lang="zh-Hans"] input,
+html[lang="zh-Hans"] select,
+html[lang="zh-Hans"] textarea{
+ font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+html[lang="zh-Hans"] body{line-height:1.75}
+html[lang="zh-Hans"] :is(h1,h2,h3){letter-spacing:0;line-height:1.25;word-break:normal;overflow-wrap:break-word}
+html[lang="zh-Hans"] .hero h1{line-height:1;letter-spacing:-.04em;white-space:nowrap}
+html[lang="zh-Hans"] .hero-sub{letter-spacing:0;line-height:1.4}
+html[lang="zh-Hans"] .eyebrow{letter-spacing:.06em}
+html[lang="zh-Hans"] .number{letter-spacing:-.05em}
+html[lang="zh-Hans"] .number small{margin-left:.08em}
+html[lang="zh-Hans"] .brand{letter-spacing:.04em}
+html[lang="zh-Hans"] footer h3,
+html[lang="zh-Hans"] .role{letter-spacing:.06em}
+html[lang="zh-Hans"] .knowledge-card h2{font-size:1.5rem;line-height:1.35}
+@media(max-width:379px){
+ .navwrap{width:calc(100% - 24px);gap:8px}
+ .brand{font-size:.82rem}
+ .menu-btn{padding:7px 10px}
+}
+@media(min-width:1000px){
+ .navwrap>.nav{order:1}
+ .navwrap>.header-tools{order:2}
+}

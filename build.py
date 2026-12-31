@@ -18,7 +18,7 @@ M = "{{MANUFACTURER}}"
 E = "{{CONTACT_EMAIL}}"
 
 def sub(s):
-    return TOKEN.sub(lambda m: C[m.group(1)], s)
+    return TOKEN.sub(lambda m: ACTIVE[m.group(1)], s)
 
 class Renderer(HTMLParser):
     """Write readable static text and retain bindings for runtime config changes."""
@@ -69,6 +69,50 @@ class Renderer(HTMLParser):
             self.out.append(f'<span data-config="{key}">{escape(C[key], quote=False)}</span>')
             pos = m.end()
         self.out.append(escape(data[pos:], quote=False))
+
+
+ZH = json.loads((ROOT / "translations/zh.json").read_text(encoding="utf-8"))
+
+def config_for(lang):
+    result = {k: v for k, v in C.items() if k != "zh"}
+    if lang == "zh":
+        result.update(C.get("zh", {}))
+    return result
+
+ACTIVE = config_for("en")
+
+def translate(s):
+    key = re.sub(r"\s+", " ", s).strip()
+    if not key:
+        return s
+    if key in ZH:
+        lead = s[:len(s)-len(s.lstrip())]
+        trail = s[len(s.rstrip()):]
+        return lead + ZH[key] + trail
+    if re.search(r"[A-Za-z]", TOKEN.sub("", key)):
+        raise SystemExit(f"Missing Chinese translation: {key}")
+    return s
+
+class ChineseRenderer(Renderer):
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        out = []
+        for k, v in attrs.items():
+            if v is not None:
+                if k in ("alt", "aria-label") or (tag == "meta" and k == "content" and attrs.get("name") == "description"):
+                    v = translate(v)
+                if k in ("href", "src", "poster", "data-src-desktop", "data-src-mobile", "data-poster-desktop", "data-poster-mobile"):
+                    if re.match(r"(?:img|video|css|js)/", v):
+                        v = "../" + v
+                if k == "srcset":
+                    v = ", ".join(("../" + part.strip()) if part.strip().startswith("img/") else part.strip() for part in v.split(","))
+            out.append((k, v))
+        super().handle_starttag(tag, out)
+
+    def handle_data(self, data):
+        if not self.stack or self.stack[-1] not in ("style", "script"):
+            data = translate(data)
+        super().handle_data(data)
 
 def dimensions(path):
     with open(path, "rb") as f:
@@ -145,7 +189,7 @@ def nav(current):
     support = dropdown("menu-support","Support",[("support.html","Support overview"),("support.html#repairs","Repairs &amp; service"),("support.html#parts","Parts"),("support.html#warranty","Warranty"),("support.html#training","Training"),("support.html#technical-support","Technical support")])
     return f'''<header class="header" id="header"><div class="navwrap">
 <a class="brand" href="index.html" aria-label="{CO} home">{MARK}<span>{B}</span></a>
-<button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+<div class="header-tools"><span class="lang-slot"></span><button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">Menu</button></div>
 <ul class="nav" id="nav">
 {products}
 {a("industries.html","Applications")}
@@ -567,39 +611,72 @@ pages["knowledge.html"] = ("Knowledge Hub",f"Guides and information about the {P
 {cta()}
 ''')
 
-for filename,(title,description,body) in pages.items():
-    page_title = f"{title} | {CO}" if title else f"{CO} | {P} heavy-lift cargo drone"
-    doc = f'''<!doctype html>
-<html lang="en-CA">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#08090b">
-<title>{page_title}</title>
-<meta name="description" content="{escape(description,quote=True)}">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/site.css">
-<script src="js/config.js" defer></script>
-<script src="js/site.js" defer></script>
-<noscript><style>.nav{{display:block;position:static}}.header{{position:relative}}.submenu[hidden]{{display:block!important}}.navwrap{{height:auto;flex-wrap:wrap;padding:12px 0}}.page-hero{{padding-top:50px}}</style></noscript>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-{nav(filename)}
-<main id="main">
-{body}
-</main>
-{FOOTER}
-</body>
-</html>
-'''
-    parser = Renderer()
-    parser.feed(doc)
-    parser.close()
-    rendered = "".join(parser.out)
-    remainder = re.sub(r'data-config-[a-z-]+="[^"]*"', "", rendered)
-    if TOKEN.search(remainder):
-        raise SystemExit(f"Unresolved config token in {filename}")
-    (ROOT / filename).write_text(rendered, encoding="utf-8")
-    print("Wrote", filename)
+for lang in ("en", "zh"):
+ for filename,(title,description,body) in pages.items():
+        page_title = f"{title} | {CO}" if title else f"{CO} | {P} heavy-lift cargo drone"
+        doc = f'''<!doctype html>
+    <html lang="en-CA">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#08090b">
+    <title>{page_title}</title>
+    <meta name="description" content="{escape(description,quote=True)}">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/config.js" defer></script>
+    <script src="js/site.js" defer></script>
+    <noscript><style>.nav{{display:block;position:static}}.header{{position:relative}}.submenu[hidden]{{display:block!important}}.navwrap{{height:auto;flex-wrap:wrap;padding:12px 0}}.page-hero{{padding-top:50px}}</style></noscript>
+    </head>
+    <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {nav(filename)}
+    <main id="main">
+    {body}
+    </main>
+    {FOOTER}
+    </body>
+    </html>
+    '''
+        ACTIVE = config_for(lang)
+        if lang == "zh":
+            doc = doc.replace('<html lang="en-CA">','<html lang="zh-Hans">',1)
+        en_url = ("../" if lang == "zh" else "") + filename
+        zh_url = ("" if lang == "zh" else "zh/") + filename
+        alternates = (
+         f'<link rel="alternate" hreflang="en" href="{en_url}">\n'
+         f'<link rel="alternate" hreflang="zh-Hans" href="{zh_url}">\n'
+         f'<link rel="alternate" hreflang="x-default" href="{en_url}">'
+        )
+        doc = doc.replace("</head>", alternates + "\n</head>",1)
+        parser = ChineseRenderer() if lang == "zh" else Renderer()
+        parser.feed(doc)
+        parser.close()
+        rendered = "".join(parser.out)
+
+        remainder = re.sub(r'data-config-[a-z-]+="[^"]*"', "", rendered)
+        if TOKEN.search(remainder):
+            raise SystemExit(f"Unresolved config token in {filename}")
+        if lang == "en":
+            en_href, zh_href = filename, "zh/" + filename
+        else:
+            en_href, zh_href = "../" + filename, filename
+        en_current = ' aria-current="true"' if lang == "en" else ""
+        zh_current = ' aria-current="true"' if lang == "zh" else ""
+        switch_label = "切换语言" if lang == "zh" else "Change language"
+        switch = (
+            f'<div class="lang-switch" role="group" aria-label="{switch_label}">'
+            f'<a href="{en_href}" lang="en" hreflang="en" data-lang-switch{en_current}>EN</a>'
+            f'<span aria-hidden="true">/</span>'
+            f'<a href="{zh_href}" lang="zh-Hans" hreflang="zh-Hans" data-lang-switch{zh_current}>中文</a>'
+            f'</div>'
+        )
+        rendered = rendered.replace('<span class="lang-slot"></span>', switch, 1)
+        visible = re.sub(r'data-config-[a-z-]+="[^"]*"', "", rendered)
+        if re.search(r"\{\{?[A-Z][A-Z0-9_]*\}?\}", visible):
+            raise SystemExit(f"Literal placeholder in {lang}/{filename}")
+        output = ROOT / filename if lang == "en" else ROOT / "zh" / filename
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(rendered, encoding="utf-8")
+        print("Wrote", output.relative_to(ROOT))

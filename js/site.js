@@ -1,7 +1,9 @@
 (function(){
   'use strict';
   var doc=document, root=doc.documentElement;
-  var C=window.SITE_CONFIG||{};
+  var baseConfig=window.SITE_CONFIG||{};
+  var isZh=doc.documentElement.lang==='zh-Hans';
+  var C=Object.assign({},baseConfig,isZh?(baseConfig.zh||{}):{});
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function fill(t){
@@ -28,7 +30,7 @@
     nav.classList.toggle('open',open);
     header.classList.toggle('menu-open',open);
     menu.setAttribute('aria-expanded',String(open));
-    if(!menu.hidden)menu.textContent=open?'Close':'Menu';
+    if(!menu.hidden)menu.textContent=open?(isZh?'关闭':'Close'):(isZh?'菜单':'Menu');
   }
   if(menu&&nav){
     menu.addEventListener('click',function(){setMenu(!nav.classList.contains('open'));});
@@ -60,6 +62,16 @@
   });
   function onScroll(){if(header)header.classList.toggle('scrolled',window.scrollY>30);}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // Preserve the current section and form selections when changing language.
+  doc.querySelectorAll('[data-lang-switch]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var u=new URL(a.getAttribute('href'),window.location.href);
+      u.search=window.location.search;
+      u.hash=window.location.hash;
+      a.setAttribute('href',u.href);
+    });
+  });
 
   var yr=doc.getElementById('yr');if(yr)yr.textContent=String(new Date().getFullYear());
 
@@ -100,7 +112,7 @@
       if(!button)return;
       button.hidden=false;
       button.textContent=playing?'Ⅱ':'▶';
-      button.setAttribute('aria-label',playing?'Pause background video':'Play background video');
+      button.setAttribute('aria-label',playing?(isZh?'暂停背景视频':'Pause background video'):(isZh?'播放背景视频':'Play background video'));
     }
     function play(){
       if(!state.visible||doc.hidden||blocked())return;
@@ -177,7 +189,7 @@
     form.addEventListener('submit',function(e){
       e.preventDefault();
       var status=doc.getElementById('form-status');
-      status.textContent='This preview form does not send messages. Please email '+(C.CONTACT_EMAIL||'')+' to send your inquiry.';
+      status.textContent=isZh?'此预览表单不会发送消息。请发送邮件至 '+(C.CONTACT_EMAIL||'')+' 提交您的咨询。':'This preview form does not send messages. Please email '+(C.CONTACT_EMAIL||'')+' to send your inquiry.';
       status.hidden=false;
     });
   }
