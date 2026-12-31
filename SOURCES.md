@@ -26,6 +26,8 @@ Photos also have smaller responsive versions with the suffix "-sm.jpg", made fro
 | video/flight-scale.mp4 | index.html | https://drive.google.com/file/d/1XEHXTloGZdVwLLXa29VwC2dqLlqbOvfv/view (IMG_2607.MOV, 23.6–30.6 s) | Daryl | Own video |
 | img/flight-scale-poster.jpg | index.html | https://drive.google.com/file/d/1XEHXTloGZdVwLLXa29VwC2dqLlqbOvfv/view (IMG_2607.MOV) | Daryl | Own video still; video poster |
 | img/firefighting-bucket-forest.jpg | index.html, industries.html, kf-150pro.html | https://eauav.com/transport-drones/kf-150/ (file https://eauav.com/wp-content/uploads/2025/12/KF-150-3-消防灭火.webp) | EAUAV (Hangzhou EAUAV Technology Co., Ltd.), third party | Temporary placeholder |
+| img/kf150pro-200l-spreader.jpg | products.html, kf-150pro.html, and zh versions | Daryl's photo KF150Pro_200L_spreader_exhibition.jpg | Daryl | Own photo |
+| img/kf150pro-200l-spreader-rollers.jpg | products.html, kf-150pro.html, and zh versions | Daryl's photo KF150Pro_200L_spreader_rollers.jpg | Daryl | Own photo |
 | img/favicon.svg | All pages, browser icon | Drawn for this preview | Work Drones preview | Original mark, not a company logo |
 
 ## Edits to Daryl's photos and videos
@@ -92,3 +94,23 @@ The Knowledge Hub categories on knowledge.html are short summaries; most detaile
 The ten pages under **zh/** use the same media files as the corresponding English pages.
 
 The Chinese manufacturer name **中测航空** is taken from Daryl's photo **IMG_2780.JPG**, which shows **中测航空 / ZHONG CE HANG KONG** printed on the aircraft itself (img/kf150pro-zhongce-cover.jpg).
+
+## 200 L spreader photos
+
+Both spreader photos are Daryl's own photos. The originals were left untouched.
+
+- img/kf150pro-200l-spreader.jpg (and -sm.jpg, .webp): from KF150Pro_200L_spreader_exhibition.jpg, an exhibition-hall photo of the KF-150Pro fitted with the 200 L spreader. Cropped to remove a person on the left and other frames in the foreground. Background signage was blurred. Light colour, contrast, and brightness correction only. The spreader and the drone were not altered. Metadata, including GPS, was removed from the web exports.
+- img/kf150pro-200l-spreader-rollers.jpg (and -sm.jpg, .webp): from KF150Pro_200L_spreader_rollers.jpg, a front view with the spinner disc and interchangeable metering rollers in front. Cropped to remove a hand on the left and a person on the right. Background signs were blurred. Light colour, contrast, and brightness correction only. The spreader and the drone were not altered. Metadata, including GPS, was removed from the web exports.
+
+The card is labelled "200 L spreader — coming soon". No spreader specification other than 200 L is published. The rollers caption says only that the metering rollers are interchangeable for different materials, such as seed, fertilizer, and granules.
+
+## Field videos considered and not embedded
+
+Daryl suggested borrowing videos from the EAUAV YouTube channel for now. Two clips on that channel show this heavy-lift aircraft carrying a suspended load:
+
+| URL | Title | Channel | Status |
+|---|---|---|---|
+| https://www.youtube.com/watch?v=CB5yKhzAAPc | KF-150 Drone Lifts 162kg Steel Frame in Mountain Construction Site | EAUAV (https://www.youtube.com/channel/UCgGaAb5Yh0JhxXosvpmvm6w) | Not embedded. Temporary third-party placeholder candidate — replace |
+| https://www.youtube.com/watch?v=KjOpHubWZ7Q | Live Demo: KF-150 Heavy-Lift Drone Survives Extreme 150kg Sway Test | EAUAV (https://www.youtube.com/channel/UCgGaAb5Yh0JhxXosvpmvm6w) | Not embedded. Temporary third-party placeholder candidate — replace |
+
+They were not embedded because the YouTube player shows the channel name EAUAV and the video titles on the page, and the visible site must not name EAUAV. No video files were downloaded onto the site.

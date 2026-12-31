@@ -99,7 +99,7 @@ class ChineseRenderer(Renderer):
         out = []
         for k, v in attrs.items():
             if v is not None:
-                if k in ("alt", "aria-label") or (tag == "meta" and k == "content" and attrs.get("name") == "description"):
+                if k in ("alt", "aria-label", "title") or (tag == "meta" and k == "content" and attrs.get("name") == "description"):
                     v = translate(v)
                 if k in ("href", "src", "poster", "data-src-desktop", "data-src-mobile", "data-poster-desktop", "data-poster-mobile"):
                     if re.match(r"(?:img|video|css|js)/", v):
@@ -186,7 +186,7 @@ def nav(current):
         return f'<li{cls}><a href="{h}"{cur}>{t}</a></li>'
     products = dropdown("menu-products","Products",[("kf-150pro.html",P),("specs.html","Specifications"),("products.html","All products")])
     dealers = dropdown("menu-dealers","Dealers",[("dealers.html#find-a-dealer","Find a dealer"),("dealers.html#become-a-dealer","Become a dealer")])
-    support = dropdown("menu-support","Support",[("support.html","Support overview"),("support.html#repairs","Repairs &amp; service"),("support.html#parts","Parts"),("support.html#warranty","Warranty"),("support.html#training","Training"),("support.html#technical-support","Technical support")])
+    support = dropdown("menu-support","Support",[("support.html","Support overview"),("support.html#repairs","Repairs &amp; service"),("support.html#parts","Parts"),("support.html#warranty","Warranty"),("support.html#training","Training"),("support.html#training-education","Training &amp; Education"),("support.html#technical-support","Technical support")])
     return f'''<header class="header" id="header"><div class="navwrap">
 <a class="brand" href="index.html" aria-label="{CO} home">{MARK}<span>{B}</span></a>
 <div class="header-tools"><span class="lang-slot"></span><button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">Menu</button></div>
@@ -208,7 +208,7 @@ FOOTER = f'''<footer><div class="wrap">
 <p>{MAIL}</p></div>
 <div><h3>Products</h3><ul><li><a href="kf-150pro.html">{P}</a></li><li><a href="specs.html">Specifications</a></li><li><a href="products.html">All products</a></li><li><a href="industries.html">Applications</a></li></ul></div>
 <div><h3>Dealers</h3><ul><li><a href="dealers.html#find-a-dealer">Find a dealer</a></li><li><a href="dealers.html#become-a-dealer">Become a dealer</a></li><li><a href="contact.html?interest=demo">Book a Demo</a></li></ul></div>
-<div><h3>Support</h3><ul><li><a href="support.html#repairs">Repairs &amp; service</a></li><li><a href="support.html#parts">Parts</a></li><li><a href="support.html#warranty">Warranty</a></li><li><a href="support.html#training">Training</a></li><li><a href="support.html#technical-support">Technical support</a></li></ul></div>
+<div><h3>Support</h3><ul><li><a href="support.html#repairs">Repairs &amp; service</a></li><li><a href="support.html#parts">Parts</a></li><li><a href="support.html#warranty">Warranty</a></li><li><a href="support.html#training">Training</a></li><li><a href="support.html#training-education">Training &amp; Education</a></li><li><a href="support.html#technical-support">Technical support</a></li></ul></div>
 <div><h3>Company</h3><ul><li><a href="knowledge.html">Knowledge Hub</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html#vision">Tell us your vision</a></li></ul></div>
 </div>
 <div class="footer-bottom"><span>© <span id="yr">2026</span> {CO}</span><span>In Canada, flights with an aircraft over 150 kg total weight require a Transport Canada Special Flight Operations Certificate (SFOC). Authorized dealers can help with the application.</span></div>
@@ -232,14 +232,22 @@ ICONS = {
 "pipeline": '<path d="M20 100h65l35-35h100l30 30h50"/><path d="M20 124h75l35-35h80l30 35h60"/><path d="M85 94v36m30-77v36m80-36v36m30 36v36"/><path d="M20 143h280"/>',
 "powerline": '<path d="M145 20l-23 125m33-125 23 125M110 48h100M98 76h124M126 125h68M132 90l40 35m-40 0 40-35M140 48l30 42m-30 0 20-42"/><path d="M10 66q50 34 88-18m112 0q50 48 100 2M10 103q44 20 88-27m124 0q40 30 88 0"/>',
 "forestry": '<path d="M65 137 95 72l-17 0 29-47 29 47h-17l31 65zM210 137l30-64h-17l28-48 28 48h-17l30 64zM150 142l-25 0 22-40h-13l22-37 22 37h-13l23 40zM95 137v15m143-15v15M40 152h250"/>',
+"seedling": '<path d="M118 28h84l-10 16h-64z"/><path d="M128 44v10m64-10v10"/><path d="M160 54v62"/><path d="M160 86c-18-2-30-14-32-30 18 0 30 10 32 30z"/><path d="M160 78c16-2 28-12 30-28-16 0-28 10-30 28z"/><path d="M148 116h24l8 28h-40z"/><path d="M70 150h180"/><path d="M96 150v-8m128 8v-8"/>',
+"highlead": '<path d="M20 140 78 48l40 52 46-62 56 70 80-28"/><path d="M78 48 250 78"/><path d="M164 62v28"/><path d="M150 90h28v22h-28z"/><path d="M20 150h280"/>',
+"fireguard": '<path d="M36 132c40-28 70-18 104-8s78 8 144-22"/><path d="M28 150c48-22 86-10 124 0s86 6 140-18"/><path d="M150 36c6 22 28 28 28 50a28 28 0 0 1-56 0c0-14 8-22 14-32 0 12 6 16 8 18-2-14 2-24 6-36z"/>',
+"spreading": '<path d="M124 34h72l-12 46h-48z"/><path d="M148 80h24v16h-24z"/><path d="M160 96v10"/><circle cx="160" cy="116" r="10"/><path d="M160 116 118 146m42-30 42 30m-42-30v34"/><path d="M96 150h18m28 0h18m28 0h18m28 0h18"/>',
 "construction": '<path d="M45 145V65h90v80m-90-60h90M45 105h90M70 45v100m40-100v100M170 145V25m-70 15h190m-120-15-70 15m70-15 120 15M260 40v45m-12 0h24v20h-24zM25 145h275M155 145v-40h65"/>',
 "camps": '<path d="M30 140 115 45l85 95zM115 45v95m-35 0 35-55 35 55M195 140l50-62 55 62zM245 78v62M15 140h290M230 35a12 12 0 1 0 24 0a12 12 0 1 0-24 0"/>',
 "wildfire": '<path d="M160 20c8 35 55 46 55 85a55 55 0 0 1-110 0c0-25 15-39 26-54 0 23 10 28 16 30-5-25 3-43 13-61zM160 91c5 18 25 22 25 37a25 25 0 0 1-50 0c0-14 17-23 25-37z"/><path d="M35 145h55m140 0h55"/>'
 }
 USES = [
+("seedling","Seedling delivery","Fly tree seedlings to remote planting sites.","Planting crews often work where seedlings are hard to bring in by road or on foot. The " + P + " can fly tree seedlings to remote planting sites, so the stock reaches the crew where the planting is being done."),
+("highlead","High-lead logging","Fly the line or cable across a valley so crews do not have to carry it on foot.","In high-lead logging, the line or cable has to be taken across a valley. Flying it across means crews do not carry it on foot. The block alone is about 80 lb (roughly 36 kg), well within the 180 kg rated payload."),
 ("pipeline","Pipeline","Move pipe fittings, tools, and supplies along rights-of-way and across steep ground.","Pipeline crews often need to move fittings, tools, and supplies along the right-of-way and up or down steep slopes. Carrying these loads by air can reduce the hauling and manual carrying needed on difficult ground."),
 ("powerline","Powerline","Carry hardware, tools, and materials to towers and structures vehicles cannot easily reach.","Towers and structures are often built or maintained where vehicles cannot get close. A cargo drone can carry hardware, tools, and materials to the work site and bring equipment back out."),
 ("forestry","Forestry &amp; logging","Deliver equipment and supplies past the end of the road, into cut blocks and remote bush.","Crews working in cut blocks and remote bush often need equipment and supplies brought in past the end of the road. Flying loads in can reduce repeated trips over rough ground."),
+("spreading","Spreading fertilizer and seed into cut blocks","Spread fertilizer and seed into cut blocks.","Fertilizer and seed can be spread into cut blocks from the air. A 200 L spreader for the " + P + " is coming soon."),
+("fireguard","Fire guard construction support","Carry tools and materials used to build fire guards.","Building a fire guard means moving tools and materials along a line that can be slow to reach on foot. The " + P + " can carry those loads to the crew working on the guard."),
 ("construction","Construction","Move materials to slopes, excavations, rooftops, and other areas with limited access.","On construction sites, materials sometimes need to reach rooftops, excavations, slopes, or areas blocked by other work. The " + P + " offers another way to move loads to these areas."),
 ("camps","Remote camps","Carry supplies to camps where road access is limited or deliveries are difficult.","Camps away from road access depend on deliveries that can be delayed by weather, road conditions, or distance. A cargo drone can help move supplies when other options are slow or unavailable."),
 ("wildfire","Wildfire support","Carry a water bucket for initial attack and hot-spot work, or haul hose, pumps, and gear.","A water bucket configuration can be used for initial attack and hot-spot work. The aircraft can also haul hose, pumps, and gear to fire crews on steep or remote ground. Ask an authorized dealer about the available firefighting configuration.")
@@ -248,7 +256,7 @@ USES = [
 def gallery():
     out = []
     for i, (slug, title, short, _) in enumerate(USES):
-        out.append(f'''<a class="use reveal" href="industries.html#{slug}"><span class="use-index">0{i+1}</span><span class="arrow" aria-hidden="true">↗</span><div class="use-visual"><svg viewBox="0 0 320 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[slug]}</svg></div><div><h3>{title}</h3><p>{short}</p></div></a>''')
+        out.append(f'''<a class="use reveal" href="industries.html#{slug}"><span class="use-index">{i+1:02d}</span><span class="arrow" aria-hidden="true">↗</span><div class="use-visual"><svg viewBox="0 0 320 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[slug]}</svg></div><div><h3>{title}</h3><p>{short}</p></div></a>''')
     return '<div class="gallery">' + "".join(out) + "</div>"
 
 def lineup():
@@ -259,6 +267,33 @@ def lineup():
 <div class="soon reveal"><span class="tag">{L} line</span><h3>More models coming</h3><p>Additional cargo aircraft will be announced here when details are available.</p></div>
 <div class="soon reveal"><span class="tag">Agricultural aircraft</span><h3>More models coming</h3><p>Contact {B} for updates on future agricultural drones for Canada.</p>{link("contact.html","Contact us")}</div>
 </div></div>'''
+
+def spreader_card():
+    return f'''<section class="section accessory" id="spreader"><div class="wrap">
+<div class="spreader-card reveal">
+<div class="spreader-copy"><span class="tag">Coming soon</span><h2>200 L spreader — coming soon</h2>
+<p class="lead">A 200 L spreader for the {P} is coming soon.</p>
+<p>Interchangeable metering rollers for different materials, such as seed, fertilizer, and granules.</p>
+{link("industries.html#spreading","Spreading fertilizer and seed into cut blocks")}</div>
+<div class="spreader-photos">
+<figure><div class="media">{img("kf150pro-200l-spreader", f"{P} fitted with the 200 L spreader, showing the white hopper and spinner disc", sizes="(min-width: 1000px) 28vw, 100vw")}</div><figcaption class="caption">The 200 L spreader fitted to the {P}.</figcaption></figure>
+<figure><div class="media">{img("kf150pro-200l-spreader-rollers", f"Front view of the {P} with the 200 L spreader, with interchangeable metering rollers laid out in front", sizes="(min-width: 1000px) 32vw, 100vw")}</div><figcaption class="caption">Interchangeable metering rollers for different materials, such as seed, fertilizer, and granules.</figcaption></figure>
+</div></div></div></section>'''
+
+def field_videos():
+    clips = [
+        ("CB5yKhzAAPc", "Heavy-lift drone carrying a suspended steel frame at a mountain construction site", "Carrying a suspended steel frame on a mountain construction site."),
+        ("KjOpHubWZ7Q", "Heavy-lift drone in a flight demonstration with a suspended load", "Flight demonstration with a suspended load."),
+    ]
+    cards = "".join(
+        f'''<figure class="clip reveal"><div class="clip-frame"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{escape(title, quote=True)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><figcaption class="caption">{cap}</figcaption></figure>'''
+        for vid, title, cap in clips
+    )
+    return f'''<section class="section" id="field-video"><div class="wrap">
+{head("In the field","Heavy-lift flight with a suspended load.","Short clips of a heavy-lift cargo drone carrying a load on a suspended line.")}
+<div class="clips">{cards}</div>
+</div></section>'''
+
 
 def fire_section(id="firefighting"):
     return f'''<section class="section fire" id="{id}"><div class="wrap split">
@@ -359,7 +394,7 @@ pages["index.html"] = ("", f"{CO} — Canadian distributor of the {M} {P} heavy-
 {fire_section()}
 
 <section class="section" id="applications"><div class="wrap">
-{head("Applications","Where the work takes you.","From pipeline rights-of-way to remote camps, the same problem comes up: getting equipment and materials to the people who need them.")}
+{head("Applications","Where the work takes you.","Oil and gas and forestry are key industries we work with. From pipeline rights-of-way to remote planting sites, the same problem comes up: getting equipment and materials to the people who need them.")}
 {gallery()}
 </div></section>
 
@@ -408,6 +443,7 @@ pages["kf-150pro.html"] = (P, f"Explore the {M} {P}: lifting system, sensing, fi
 {link("specs.html","Read the full specifications")}</div>
 </div></section>
 
+{spreader_card()}
 {fire_section()}
 <section class="section"><div class="wrap">{SFOC}</div></section>
 {cta()}
@@ -416,6 +452,7 @@ pages["kf-150pro.html"] = (P, f"Explore the {M} {P}: lifting system, sensing, fi
 pages["products.html"] = ("Products", f"Explore the {M} {L} line distributed in Canada by {CO}.", f'''
 {pagehero("Products","Aircraft for demanding work.",f"{B} distributes the {M} {L} line in Canada. Explore the {P}, with more models to be announced.",actions(btn("contact.html?interest=sales","Contact sales"),btn("dealers.html#find-a-dealer","Find a dealer","ghost",False)))}
 <section class="section"><div class="wrap">{lineup()}</div></section>
+{spreader_card()}
 <section class="section" style="padding-top:0"><div class="wrap split">
 <div>{head("Choosing an aircraft","Start with the job.","The load, the site, and the distance all matter. "+B+" or an authorized dealer can help determine whether the "+P+" fits your work.")}</div>
 <div>{actions(btn("industries.html","Explore applications"),btn("specs.html","View specifications","ghost",False))}</div>
@@ -460,14 +497,21 @@ pages["specs.html"] = (f"{P} specifications",f"Specifications for the {M} {P} fr
 ''')
 
 apps = "".join(
-    f'<article class="application reveal" id="{slug}"><div><span class="eyebrow">0{i+1}</span><h2 style="margin-top:12px">{"Wildfire &amp; firefighting support" if slug=="wildfire" else title}</h2></div>'
-    f'<div><p class="lead">{long}</p>{link("industries.html#firefighting-support","Explore firefighting support") if slug=="wildfire" else link("dealers.html#find-a-dealer","Find a dealer")}</div></article>'
+    f'<article class="application reveal" id="{slug}"><div><span class="eyebrow">{i+1:02d}</span><h2 style="margin-top:12px">{"Wildfire &amp; firefighting support" if slug=="wildfire" else title}</h2></div>'
+    f'<div><p class="lead">{long}</p>{link("industries.html#firefighting-support","Explore firefighting support") if slug=="wildfire" else link("products.html#spreader","See the 200 L spreader") if slug=="spreading" else link("dealers.html#find-a-dealer","Find a dealer")}</div></article>'
     for i,(slug,title,_,long) in enumerate(USES)
 )
 
-pages["industries.html"] = ("Applications",f"Applications for the {P}: pipeline, powerline, forestry, construction, remote camps, and wildfire support.",f'''
-{pagehero("Applications","Made for difficult access.",f"Explore how the {P} can move heavy materials to places that are difficult to reach from the ground.",'<div class="anchors">'+"".join(f'<a href="#{s}">{t}</a>' for s,t,_,_ in USES)+"</div>")}
-<section class="section"><div class="wrap">{gallery()}</div></section>
+pages["industries.html"] = ("Applications",f"Applications for the {P}: seedling delivery, high-lead logging, pipeline, powerline, forestry, spreading fertilizer and seed into cut blocks, fire guard construction support, construction, remote camps, and wildfire support.",f'''
+{pagehero("Applications","Made for difficult access.",f"Explore how the {P} can move heavy materials to places that are difficult to reach from the ground. Oil and gas and forestry are key industries we work with.",'<div class="anchors">'+"".join(f'<a href="#{s}">{t}</a>' for s,t,_,_ in USES)+"</div>")}
+<section class="section featured-use" id="seedling-feature"><div class="wrap split">
+<div class="split-copy reveal"><span class="eyebrow">Seedling delivery</span><h2>Fly tree seedlings to remote planting sites.</h2>
+<p class="lead">Seedling delivery is a major use in forestry. Planting crews often work where seedlings are hard to bring in by road or on foot.</p>
+<p>The {P} can fly tree seedlings to remote planting sites, so the stock reaches the crew where the planting is being done.</p>
+{link("#seedling","See seedling delivery")}</div>
+<div class="split-media"><div class="use-visual feature-icon reveal"><svg viewBox="0 0 320 160" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS["seedling"]}</svg></div></div>
+</div></section>
+<section class="section" style="padding-top:0"><div class="wrap">{gallery()}</div></section>
 <section class="section" style="padding-top:0"><div class="wrap">{apps}</div></section>
 {fire_section("firefighting-support")}
 <section class="section"><div class="wrap split"><div>{head("Planning a lift","Every site is different.","Load weight, altitude, terrain, and the people working nearby all affect how a lift is planned. Tell us your vision and {{BRAND_NAME}} will follow up directly or connect you with an authorized dealer.")}{actions(btn("contact.html#vision","Tell us your vision"))}</div><div>{SFOC}</div></div></section>
@@ -519,12 +563,13 @@ support_html = "".join(
  for id,ey,t,body,q,label in support_items
 )
 pages["support.html"] = ("Support",f"Repairs, parts, warranty, training, and technical support for the {P} through {B} and authorized Canadian dealers.",f'''
-{pagehero("Support","Support after delivery.",f"Find help with repairs, parts, warranty, and training for your {P}. Your authorized dealer is the first point of contact.",'<nav class="anchors" aria-label="Support topics"><a href="#repairs">Repairs &amp; service</a><a href="#parts">Parts</a><a href="#warranty">Warranty</a><a href="#training">Training</a><a href="#technical-support">Technical support</a><a href="#canada">Flying in Canada</a></nav>')}
+{pagehero("Support","Support after delivery.",f"Find help with repairs, parts, warranty, and training for your {P}. Your authorized dealer is the first point of contact.",'<nav class="anchors" aria-label="Support topics"><a href="#repairs">Repairs &amp; service</a><a href="#parts">Parts</a><a href="#warranty">Warranty</a><a href="#training">Training</a><a href="#training-education">Training &amp; Education</a><a href="#technical-support">Technical support</a><a href="#canada">Flying in Canada</a></nav>')}
 
 <div class="wrap" style="padding-top:30px">
 <section class="support-row" id="repairs"><div class="reveal"><span class="eyebrow">01 / Service</span><h2 style="margin:16px 0 20px">Repairs &amp; service</h2><p class="lead">For aircraft that need inspection, repair, or maintenance.</p></div>
 <div class="repair-panel reveal"><h3>Request a repair or service</h3><p>Contact your authorized dealer or {B} to describe the issue. Details about repair and service arrangements will be added here.</p>{actions(btn("contact.html?interest=repairs","Contact about repairs","gold"))}</div></section>
 {support_html}
+<section class="support-row" id="training-education"><div class="reveal"><span class="eyebrow">Training &amp; Education</span><h2 style="margin:16px 0 20px">Training &amp; Education</h2></div><div class="reveal"><p class="lead">{B} aims to partner with universities, colleges and schools to train young people as heavy-lift drone pilots and technicians.</p><p>Universities, colleges and schools interested in this work are invited to get in touch.</p>{link("contact.html?interest=training","Get in touch")}</div></section>
 <section class="support-row" id="canada" style="border-bottom:1px solid var(--line)"><div><span class="eyebrow">06 / Operations</span><h2 style="margin:16px 0 20px">Flying in Canada</h2></div><div>{SFOC}</div></section>
 </div>
 <div style="height:76px"></div>
