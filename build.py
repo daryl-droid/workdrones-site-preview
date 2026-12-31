@@ -487,19 +487,15 @@ pages["support.html"] = ("Support",f"Repairs, parts, warranty, training, and tec
 {cta()}
 ''')
 
-pages["about.html"] = ("About",f"Meet the partners behind {CO}, the Canadian distributor of the {M} {L} line.",f'''
+pages["about.html"] = ("About",f"About {CO}, the Canadian distributor of the {M} {L} line.",f'''
 {pagehero("About "+B,"Heavy-lift flight for Canadian industry.",f"{CO} is the Canadian distributor of the {M} {L} line of cargo drones.",f'<div class="media banner">{img("kf150pro-ground-rear",f"{P} heavy-lift cargo drone",eager=True,sizes="100vw")}</div>')}
 <section class="section"><div class="wrap split">
 <div class="split-copy reveal"><span class="eyebrow">Our role</span><h2>Introducing the aircraft. Building the dealer network.</h2></div>
 <div class="split-copy reveal"><p class="lead">We bring the {L} line to Canadian businesses and support the dealers who represent it locally.</p><p>{B} sells the aircraft directly and through its dealers. Dealers hold demonstrations and work directly with customers, and {B} supports them with training, parts, and warranty support.</p></div>
 </div></section>
-<section class="section" style="padding-top:0"><div class="wrap split">
-<div class="split-media">{figure("kf150pro-zhongce-cover",f"Close-up of the {P} body cover with the {M} marking","wide")}</div>
-<div class="split-copy reveal"><span class="eyebrow">Partners</span><h2 style="margin-bottom:32px">The people behind {B}.</h2>
-<div class="grid" style="gap:32px">
-<div class="partner"><h3>Daryl Holtskog</h3><p class="role">Partner</p><p>Daryl brings hands-on heavy construction experience, including pipeline construction, to understanding how crews move heavy loads on difficult sites.</p></div>
-<div class="partner"><h3>Youjun Wang</h3><p class="role">Partner</p><p>Youjun works alongside Daryl to bring the {M} {P} to dealers and customers across Canada.</p></div>
-</div></div></div></section>
+<section class="section" style="padding-top:0"><div class="wrap">
+{figure("kf150pro-zhongce-cover",f"Close-up of the {P} body cover with the {M} marking","wide")}
+</div></section>
 {cta()}
 ''')
 
