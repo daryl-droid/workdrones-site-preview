@@ -151,3 +151,7 @@ textarea{min-height:130px;resize:vertical}
   td:first-child{width:46%}
   th,td{padding:10px}
 }
+
+.fire-fig{max-width:420px;margin-left:auto;margin-right:auto}
+.fire-fig img{width:100%;height:auto}
+.hero-art img,.figure img{border-radius:8px}
