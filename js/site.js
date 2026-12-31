@@ -9,7 +9,7 @@
   function fill(t){
     return t.replace(/\{\{([A-Z_]+)\}\}/g,function(all,k){
       return Object.prototype.hasOwnProperty.call(C,k)?C[k]:all;
-    });
+    }).replace(/([^.])\.\.(?!\.)/g,'$1.');
   }
   doc.querySelectorAll('[data-config]').forEach(function(el){
     var k=el.getAttribute('data-config');
@@ -22,6 +22,11 @@
       if(attr==='text')el.textContent=fill(a.value);
       else el.setAttribute(attr,fill(a.value));
     });
+  });
+
+  doc.querySelectorAll('.eos').forEach(function(el){
+    var prev=el.previousElementSibling;
+    el.hidden=!!(prev&&/\.$/.test(prev.textContent));
   });
 
   var header=doc.getElementById('header');

@@ -676,6 +676,13 @@ for lang in ("en", "zh"):
         visible = re.sub(r'data-config-[a-z-]+="[^"]*"', "", rendered)
         if re.search(r"\{\{?[A-Z][A-Z0-9_]*\}?\}", visible):
             raise SystemExit(f"Literal placeholder in {lang}/{filename}")
+        # Sentence-ending period after a configurable name: keep it in its own
+        # span so it can hide when the name already ends with "." (site.js redoes this on load).
+        def _eos(m):
+            hide = ' hidden' if m.group(2).endswith('.') else ''
+            return f'{m.group(1)}<span class="eos"{hide}>.</span>'
+        rendered = re.sub(r'(<span data-config="[A-Z_]+">([^<]*)</span>)\.(?=[\s<])', _eos, rendered)
+        rendered = re.sub(r'((?:content|title|aria-label|alt)="[^"]*?[^.])\.\.(?!\.)', r'\1.', rendered)
         output = ROOT / filename if lang == "en" else ROOT / "zh" / filename
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(rendered, encoding="utf-8")
