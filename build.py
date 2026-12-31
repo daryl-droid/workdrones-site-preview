@@ -151,6 +151,7 @@ def nav(current):
 {a("industries.html","Applications")}
 {dealers}
 {support}
+{a("knowledge.html","Knowledge Hub")}
 {a("about.html","About")}
 {a("contact.html","Contact")}
 {a("dealers.html#find-a-dealer","Find a dealer",' class="nav-action"')}
@@ -159,22 +160,22 @@ def nav(current):
 FOOTER = f'''<footer><div class="wrap">
 <div class="footer-grid">
 <div class="footer-brand"><a class="brand" href="index.html">{MARK}<span>{B}</span></a>
-<p>{CO} is the Canadian distributor of the {M} {L} line. Aircraft are sold through authorized Canadian dealers.</p>
+<p>{CO} is the Canadian distributor of the {M} {L} line. Aircraft are sold directly by {{COMPANY_NAME}} and through authorized Canadian dealers.</p>
 <p>{MAIL}</p></div>
 <div><h3>Products</h3><ul><li><a href="kf-150pro.html">{P}</a></li><li><a href="specs.html">Specifications</a></li><li><a href="products.html">All products</a></li><li><a href="industries.html">Applications</a></li></ul></div>
 <div><h3>Dealers</h3><ul><li><a href="dealers.html#find-a-dealer">Find a dealer</a></li><li><a href="dealers.html#become-a-dealer">Become a dealer</a></li><li><a href="contact.html?interest=demo">Book a Demo</a></li></ul></div>
 <div><h3>Support</h3><ul><li><a href="support.html#repairs">Repairs &amp; service</a></li><li><a href="support.html#parts">Parts</a></li><li><a href="support.html#warranty">Warranty</a></li><li><a href="support.html#training">Training</a></li><li><a href="support.html#technical-support">Technical support</a></li></ul></div>
-<div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html#vision">Tell us your vision</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="knowledge.html">Knowledge Hub</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html#vision">Tell us your vision</a></li></ul></div>
 </div>
 <div class="footer-bottom"><span>© <span id="yr">2026</span> {CO}</span><span>In Canada, flights with an aircraft over 150 kg total weight require a Transport Canada Special Flight Operations Certificate (SFOC). Authorized dealers can help with the application.</span></div>
 </div></footer>'''
 
 def cta():
     return f'''<section class="cta"><div class="wrap cta-box reveal">
-<span class="eyebrow">{B} dealer network</span>
+<span class="eyebrow">{B} / Canada</span>
 <h2>Bring heavy lifting closer to home.</h2>
-<p>Find an authorized Canadian dealer to see the {P}, or talk to us about representing the {L} line in your region.</p>
-{actions(btn("dealers.html#find-a-dealer","Find a dealer"),btn("dealers.html#become-a-dealer","Become a dealer","ghost",False))}
+<p>Talk to {B} directly or find an authorized Canadian dealer to see the {P}. You can also ask us about representing the {L} line in your region.</p>
+{actions(btn("contact.html?interest=sales","Contact sales"),btn("dealers.html#find-a-dealer","Find a dealer","ghost",False),btn("dealers.html#become-a-dealer","Become a dealer","ghost",False))}
 </div></section>'''
 
 def pagehero(eyebrow, title, lead, extra=""):
@@ -298,7 +299,7 @@ pages["index.html"] = ("", f"{CO} — Canadian distributor of the {M} {P} heavy-
 <div class="hero-lower">
 <div><span class="eyebrow">{M} / Canada</span><h1>{P}</h1></div>
 <div class="hero-right"><p class="hero-sub">Heavy lifting, beyond the road.</p><p class="hero-desc lead">A heavy-lift cargo drone for the places where moving materials is the hardest part of the job.</p>
-{actions(btn("kf-150pro.html",f"Explore {P}"),btn("dealers.html#find-a-dealer","Find a dealer","ghost",False))}</div>
+{actions(btn("contact.html?interest=sales","Contact sales"),btn("kf-150pro.html",f"Explore {P}","ghost",False))}</div>
 </div></div>
 <div class="hero-bottom"><a href="#intro">Scroll to explore ↓</a><button class="video-toggle" type="button" data-video-toggle aria-label="Pause background video" hidden>II</button></div>
 </section>
@@ -307,7 +308,7 @@ pages["index.html"] = ("", f"{CO} — Canadian distributor of the {M} {P} heavy-
 <span class="eyebrow reveal">Built for the work</span>
 <h2 class="reveal" style="margin-top:20px">Some loads are hard to move.<br><span>The ground doesn't have to decide how.</span></h2>
 <div class="intro-grid reveal"><p class="lead">The {P} carries cargo by air to steep, remote, and hard-to-reach sites.</p>
-<div><p class="lead">{B} is the Canadian distributor of the {M} {L} line. We work through authorized dealers who sell the aircraft and support the crews using them.</p></div></div>
+<div><p class="lead">{B} is the Canadian distributor of the {M} {L} line. We sell the aircraft directly and through authorized dealers, who also support the crews using them.</p></div></div>
 </div></section>
 
 {features()}
@@ -334,7 +335,7 @@ pages["index.html"] = ("", f"{CO} — Canadian distributor of the {M} {P} heavy-
 ''')
 
 pages["kf-150pro.html"] = (P, f"Explore the {M} {P}: lifting system, sensing, firefighting support, and specifications.", f'''
-{pagehero(f"{M} / Heavy-lift cargo",P,"A cargo drone with a suspended transport and lifting system for moving heavy loads to places that are hard to reach from the ground.",actions(btn("specs.html","View specifications"),btn("dealers.html#find-a-dealer","Find a dealer","ghost",False))+f'<div class="media banner">{img("kf150pro-flight",f"{P} in flight",eager=True,sizes="100vw")}</div>')}
+{pagehero(f"{M} / Heavy-lift cargo",P,"A cargo drone with a suspended transport and lifting system for moving heavy loads to places that are hard to reach from the ground.",actions(btn("contact.html?interest=sales","Contact sales"),btn("contact.html?interest=quote","Get a quote","ghost",False),btn("specs.html","View specifications","ghost",False))+f'<div class="media banner">{img("kf150pro-flight",f"{P} in flight",eager=True,sizes="100vw")}</div>')}
 
 <section class="section"><div class="wrap split">
 <div class="split-media">{figure("kf150pro-ground-rear",f"{P} on the ground, rear view","wide")}</div>
@@ -369,10 +370,10 @@ pages["kf-150pro.html"] = (P, f"Explore the {M} {P}: lifting system, sensing, fi
 ''')
 
 pages["products.html"] = ("Products", f"Explore the {M} {L} line distributed in Canada by {CO}.", f'''
-{pagehero("Products","Aircraft for demanding work.",f"{B} distributes the {M} {L} line in Canada. Explore the {P}, with more models to be announced.")}
+{pagehero("Products","Aircraft for demanding work.",f"{B} distributes the {M} {L} line in Canada. Explore the {P}, with more models to be announced.",actions(btn("contact.html?interest=sales","Contact sales"),btn("dealers.html#find-a-dealer","Find a dealer","ghost",False)))}
 <section class="section"><div class="wrap">{lineup()}</div></section>
 <section class="section" style="padding-top:0"><div class="wrap split">
-<div>{head("Choosing an aircraft","Start with the job.","The load, the site, and the distance all matter. An authorized dealer can help determine whether the "+P+" fits your work.")}</div>
+<div>{head("Choosing an aircraft","Start with the job.","The load, the site, and the distance all matter. "+B+" or an authorized dealer can help determine whether the "+P+" fits your work.")}</div>
 <div>{actions(btn("industries.html","Explore applications"),btn("specs.html","View specifications","ghost",False))}</div>
 </div></section>
 {cta()}
@@ -400,7 +401,7 @@ SPECS = [
 ALT = [("Up to 1000 m","180 kg"),("1000–2000 m","160 kg"),("2000–2500 m","140 kg"),("2500–3000 m","120 kg"),("3000–3500 m","100 kg"),("3500–4500 m","80 kg")]
 
 pages["specs.html"] = (f"{P} specifications",f"Specifications for the {M} {P} from the manufacturer's documentation.",f'''
-{pagehero(f"{P} / Specifications","Specifications.",f"Technical figures for the {P}, from the {M} user manual (V1.1) and the {P} operator's manual.")}
+{pagehero(f"{P} / Specifications","Specifications.",f"Technical figures for the {P}, from the {M} user manual (V1.1) and the {P} operator's manual.",actions(btn("contact.html?interest=sales","Contact sales"),btn("kf-150pro.html","Explore "+P,"ghost",False)))}
 <section class="section light"><div class="wrap spec-layout">
 <div class="sticky">{head("Aircraft","Technical details.")}</div>
 <div class="table-wrap"><table><tbody>{"".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k,v in SPECS)}</tbody></table></div>
@@ -425,7 +426,7 @@ pages["industries.html"] = ("Applications",f"Applications for the {P}: pipeline,
 <section class="section"><div class="wrap">{gallery()}</div></section>
 <section class="section" style="padding-top:0"><div class="wrap">{apps}</div></section>
 {fire_section("firefighting-support")}
-<section class="section"><div class="wrap split"><div>{head("Planning a lift","Every site is different.","Load weight, altitude, terrain, and the people working nearby all affect how a lift is planned. Tell us your vision and we will direct your inquiry to an authorized dealer.")}{actions(btn("contact.html#vision","Tell us your vision"))}</div><div>{SFOC}</div></div></section>
+<section class="section"><div class="wrap split"><div>{head("Planning a lift","Every site is different.","Load weight, altitude, terrain, and the people working nearby all affect how a lift is planned. Tell us your vision and {{BRAND_NAME}} will follow up directly or connect you with an authorized dealer.")}{actions(btn("contact.html#vision","Tell us your vision"))}</div><div>{SFOC}</div></div></section>
 {cta()}
 ''')
 
@@ -439,7 +440,7 @@ benefits = [
 ]
 benefit_html = "".join(f'<div class="card reveal"><span class="card-num">0{i+1}</span><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(benefits))
 pages["dealers.html"] = ("Dealers",f"Find a {B} dealer in Canada or become a dealer for the {M} {L} line.",f'''
-{pagehero("Dealer network","Local dealers. Across Canada.",f"{B} distributes the {M} {L} line through authorized Canadian dealers. Dealers sell the aircraft, arrange demonstrations, and support customers in their region.",'<div class="anchors"><a href="#find-a-dealer">Find a dealer</a><a href="#become-a-dealer">Become a dealer</a></div>')}
+{pagehero("Dealer network","Local dealers. Across Canada.",f"{B} sells the {M} {L} line directly and through authorized Canadian dealers. Dealers sell the aircraft, arrange demonstrations, and support customers in their region.",'<div class="anchors"><a href="#find-a-dealer">Find a dealer</a><a href="#become-a-dealer">Become a dealer</a></div>')}
 <section class="section" id="find-a-dealer"><div class="wrap">
 {head("Find a dealer","Connect with a dealer near you.","Our dealer network is growing. If your province or territory does not yet have a dealer, contact us.")}
 <label class="filter"><span>Filter by province or territory</span><select id="region-filter"><option value="">All provinces and territories</option>{options}</select></label>
@@ -490,7 +491,7 @@ pages["about.html"] = ("About",f"Meet the partners behind {CO}, the Canadian dis
 {pagehero("About "+B,"Heavy-lift flight for Canadian industry.",f"{CO} is the Canadian distributor of the {M} {L} line of cargo drones.",f'<div class="media banner">{img("kf150pro-ground-rear",f"{P} heavy-lift cargo drone",eager=True,sizes="100vw")}</div>')}
 <section class="section"><div class="wrap split">
 <div class="split-copy reveal"><span class="eyebrow">Our role</span><h2>Introducing the aircraft. Building the dealer network.</h2></div>
-<div class="split-copy reveal"><p class="lead">We bring the {L} line to Canadian businesses and support the dealers who represent it locally.</p><p>Dealers sell the aircraft, hold demonstrations, and work directly with customers. {B} works with those dealers on training, parts, and warranty support.</p></div>
+<div class="split-copy reveal"><p class="lead">We bring the {L} line to Canadian businesses and support the dealers who represent it locally.</p><p>{B} sells the aircraft directly and through its dealers. Dealers hold demonstrations and work directly with customers, and {B} supports them with training, parts, and warranty support.</p></div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap split">
 <div class="split-media">{figure("kf150pro-zhongce-cover",f"Close-up of the {P} body cover with the {M} marking","wide")}</div>
@@ -503,17 +504,17 @@ pages["about.html"] = ("About",f"Meet the partners behind {CO}, the Canadian dis
 ''')
 
 interests = [
-("demo","Booking a demo"),("dealer","Becoming a dealer"),("product",f"The {P}"),
+("sales","Contacting sales"),("quote","Requesting a quote"),("demo","Booking a demo"),("dealer","Becoming a dealer"),("product",f"The {P}"),
 ("repairs","Repairs & service"),("parts","Parts"),("warranty","Warranty"),
 ("training","Training"),("technical","Technical support"),("sfoc","SFOC application"),("other","Something else")
 ]
 interest_html = "".join(f'<option value="{v}">{t}</option>' for v,t in interests)
 pages["contact.html"] = ("Contact",f"Contact {CO} about the {P}, a demonstration, or becoming a dealer.",f'''
-{pagehero("Contact","Tell us your vision.","Let us know what you need to move, where the work is, or how you would like to represent the "+L+" line. We will direct your inquiry to the appropriate dealer or follow up with you.")}
+{pagehero("Contact","Tell us your vision.","Let us know what you need to move, where the work is, or how you would like to represent the "+L+" line. We will follow up directly or connect you with an authorized dealer.")}
 <section class="section" id="vision"><div class="wrap split" style="align-items:start">
 <div class="reveal"><span class="eyebrow">Get in touch</span><h2 style="font-size:clamp(2rem,4vw,3rem)">Start a conversation.</h2>
 <a class="contact-mail" href="mailto:{E}">{E}</a>
-<p class="mt">To arrange a demonstration, contact an authorized dealer in your region.</p>
+<p class="mt">You can buy the {P} directly from {B} or through an authorized Canadian dealer. Contact either to arrange a demonstration.</p>
 {link("dealers.html#find-a-dealer","Find a dealer")}
 <div class="mt-lg">{SFOC}</div></div>
 <div class="card reveal">
@@ -532,6 +533,42 @@ pages["contact.html"] = ("Contact",f"Contact {CO} about the {P}, a demonstration
 <p id="form-status" role="status" aria-live="polite" hidden></p>
 </form>
 </div></div></section>
+''')
+
+
+TC_SPECIAL = "https://tc.canada.ca/en/aviation/drone-safety/drone-pilot-licensing/get-permission-special-drone-operations"
+TC_MEDIUM = "https://tc.canada.ca/en/aviation/drone-safety/drone-pilot-licensing/get-permission-special-drone-operations/higher-risk-environments"
+
+knowledge_items = [
+("getting-started","Getting started",f"An introduction to the {P}, its transport system, and what to consider before using it. Full guides will be added here.",link("kf-150pro.html",f"Explore the {P}")),
+("transport-canada","Transport Canada rules and the SFOC process","In Canada, flying an aircraft with a total weight over 150 kg requires a Transport Canada Special Flight Operations Certificate (SFOC). A Transport Canada SFOC-RPAS provides permission for medium or high-complexity special drone flight operations. A more detailed guide will be added here.",f'<a class="textlink" href="{TC_MEDIUM}">Transport Canada permission guidance →</a>'),
+("lift-planning","Lift planning and safety","Future guides will cover load weight, altitude, terrain, weather, and work-area safety. Detailed lift planning guidance will be added here.",link("specs.html#altitude","View payload and altitude limits")),
+("maintenance","Maintenance and batteries","This category will cover inspecting the aircraft, maintenance, and charging and storing batteries. These guides will be added here.",link("support.html#repairs","Repairs &amp; service")),
+("firefighting","Firefighting use","Future articles will describe water bucket use for initial attack and hot-spot work, and carrying hose, pumps, and gear to fire crews. Contact us to discuss available equipment.",link("kf-150pro.html#firefighting","Firefighting support")),
+("faqs","FAQs","Short answers to common questions about the aircraft, buying from "+B+" or a dealer, and getting support. More questions will be added here.",link("knowledge.html#faq-list","Read common questions")),
+("manuals","Manuals and downloads","Manuals and downloadable documents are not yet available on this site. Contact "+B+" or your dealer to request documentation for your aircraft.",link("contact.html?interest=technical","Request documentation"))
+]
+knowledge_cards = "".join(
+ f'<article class="card knowledge-card reveal" id="{id}"><span class="card-num">0{i+1}</span><h2>{title}</h2><p>{summary}</p>{more}</article>'
+ for i,(id,title,summary,more) in enumerate(knowledge_items)
+)
+pages["knowledge.html"] = ("Knowledge Hub",f"Guides and information about the {P}, flying in Canada, lift planning, maintenance, and firefighting use.",f'''
+{pagehero("Knowledge Hub","Get to know the aircraft.",f"Information to help you understand the {P} and plan for its use. The Knowledge Hub is being built, and more detailed guides will be added.")}
+<section class="section"><div class="wrap"><div class="grid g3">{knowledge_cards}</div></div></section>
+<section class="section" style="padding-top:0"><div class="wrap">
+{head("Canada","Check the current rules.","Transport Canada publishes the requirements and instructions for applying for permission for special drone operations.")}
+<p><a class="textlink" href="{TC_SPECIAL}">Transport Canada: Get permission for special drone operations →</a></p>
+<div class="mt">{SFOC}</div>
+</div></section>
+<section class="section" id="faq-list" style="padding-top:0"><div class="wrap">
+{head("FAQs","Common questions.")}
+<div class="grid g2">
+<div class="card"><h3>Where can I buy the {P}?</h3><p>You can contact {B} directly or buy through an authorized Canadian dealer.</p></div>
+<div class="card"><h3>Who can help with an SFOC application?</h3><p>Contact {B} or an authorized dealer to discuss assistance with an application. Transport Canada issues the certificate.</p></div>
+<div class="card"><h3>Can the aircraft always carry its maximum payload?</h3><p>No. The safe operating payload decreases as altitude increases. See the specifications for the limits.</p>{link("specs.html#altitude","View specifications")}</div>
+<div class="card"><h3>Where do I go for repairs?</h3><p>Contact {B} or your dealer to describe the issue.</p>{link("support.html#repairs","Repairs &amp; service")}</div>
+</div></div></section>
+{cta()}
 ''')
 
 for filename,(title,description,body) in pages.items():

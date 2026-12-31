@@ -79,3 +79,10 @@ The site describes the use (water bucket for initial attack and hot-spot work; h
 | Fast charging approximately 8 minutes, 30% to 95% | KF-150Pro operator's manual, intelligent battery specifications |
 
 Brief figures that match the older KF-150, not the KF-150Pro, and are not published: coaxial X8, about 76 kg empty, 250 kg MTOW, 150 kg rated payload, 15 m tether. Those KF-150 figures appear on https://eauav.com/transport-drones/kf-150/kf-150-specifications/.
+
+## Knowledge Hub regulatory sources
+
+- Transport Canada, Get permission for special drone operations: https://tc.canada.ca/en/aviation/drone-safety/drone-pilot-licensing/get-permission-special-drone-operations
+- Transport Canada, Get permission for special drone operations - Medium and high-complexity: https://tc.canada.ca/en/aviation/drone-safety/drone-pilot-licensing/get-permission-special-drone-operations/higher-risk-environments
+
+The Knowledge Hub categories on knowledge.html are short summaries; most detailed guides, FAQs, and manual downloads have not yet been published.

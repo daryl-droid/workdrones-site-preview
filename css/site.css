@@ -388,3 +388,11 @@ footer a:hover{color:#fff}
 .hero .hero-content{width:calc(100% - 40px);max-width:var(--max);margin-inline:auto}
 @media(min-width:640px){.hero .hero-content{width:calc(100% - 64px)}}
 @media(min-width:1000px){.hero .hero-content{width:calc(100% - 80px)}}
+
+.knowledge-card{display:flex;flex-direction:column;align-items:flex-start}
+.knowledge-card h2{font-size:1.65rem;letter-spacing:-.03em;line-height:1.15;margin-bottom:14px}
+.knowledge-card .textlink{margin-top:auto;padding-top:20px}
+@media(min-width:1000px) and (max-width:1280px){
+ .nav>li>a,.nav-toggle{padding-left:6px;padding-right:6px;font-size:.78rem}
+ .nav .nav-action>a{margin-left:4px;padding-left:12px;padding-right:12px}
+}

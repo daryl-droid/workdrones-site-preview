@@ -31,3 +31,7 @@ Page templates are in build.py. Edit that file and run python3 build.py. Use tok
 ## Publish
 
 The site needs no package installation. GitHub Pages serves the main branch from the repository root. See SOURCES.md for media and specification sources.
+
+## Pages
+
+The site includes knowledge.html (Knowledge Hub), reached from the main navigation. Its category summaries are defined in build.py. Contact links to contact.html can preselect an inquiry with ?interest=sales or ?interest=quote.
