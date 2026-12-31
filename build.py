@@ -160,7 +160,7 @@ def nav(current):
 FOOTER = f'''<footer><div class="wrap">
 <div class="footer-grid">
 <div class="footer-brand"><a class="brand" href="index.html">{MARK}<span>{B}</span></a>
-<p>{CO} is the Canadian distributor of the {M} {L} line. Aircraft are sold directly by {{COMPANY_NAME}} and through authorized Canadian dealers.</p>
+<p>{CO} is the Canadian distributor of the {M} {L} line. Aircraft are sold directly by {CO} and through authorized Canadian dealers.</p>
 <p>{MAIL}</p></div>
 <div><h3>Products</h3><ul><li><a href="kf-150pro.html">{P}</a></li><li><a href="specs.html">Specifications</a></li><li><a href="products.html">All products</a></li><li><a href="industries.html">Applications</a></li></ul></div>
 <div><h3>Dealers</h3><ul><li><a href="dealers.html#find-a-dealer">Find a dealer</a></li><li><a href="dealers.html#become-a-dealer">Become a dealer</a></li><li><a href="contact.html?interest=demo">Book a Demo</a></li></ul></div>
