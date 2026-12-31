@@ -2,7 +2,7 @@
    Changes apply on page load. Run "python3 build.py" to update the
    static HTML fallback as well. Keep this object valid JSON. */
 window.SITE_CONFIG = {
-  "BRAND_NAME": "Work Drones",
+  "BRAND_NAME": "Work Drones Inc.",
   "COMPANY_NAME": "Work Drones Inc.",
   "PRODUCT_NAME": "KF-150Pro",
   "PRODUCT_LINE": "KF",
@@ -11,7 +11,7 @@ window.SITE_CONFIG = {
   "DEALER_NAME": "Western Work Drones",
   "DEALER_EMAIL": "sales@westernworkdrones.ca",
   "zh": {
-    "BRAND_NAME": "Work Drones",
+    "BRAND_NAME": "Work Drones Inc.",
     "COMPANY_NAME": "Work Drones Inc.",
     "PRODUCT_NAME": "KF-150Pro",
     "PRODUCT_LINE": "KF",
