@@ -1,30 +1,48 @@
 # Media and specification sources
 
-This file is not linked from the site navigation. It records every image used on the preview, where it came from, and whether it is official, Daryl's own photo, or a temporary placeholder.
+This file is not linked from the site navigation. It records every image and video used on the preview, where it came from, and its status.
 
-No video is published on the site.
+No AI-generated or composited images are used. Application cards and the charging graphic are original inline SVG illustrations. Gradients and vignettes are CSS treatments.
 
-## Images on the site
+Daryl's source folder: https://drive.google.com/drive/folders/1MxJCl9ndjvwk8Rdrku3Rp40rI8jXeFpM
+
+## Images and videos on the site
+
+Photos also have smaller responsive versions with the suffix "-sm.jpg", made from the same edited image.
 
 | File | Page used on | Source | Owner | Status |
 |---|---|---|---|---|
-| img/kf150pro-ground-rear.jpg | Home hero; Dealers | Daryl Holtskog, Google Drive folder "KF-150pro", file IMG_2822.jpg | Daryl | Own photo |
-| img/kf150pro-ground-front.jpg | Home, planning section; KF-150Pro overview | Daryl Holtskog, Google Drive folder "KF-150pro", file IMG_2820.jpg | Daryl | Own photo |
-| img/kf150pro-zhongce-cover.jpg | Home, dealer section; About | Daryl Holtskog, Google Drive folder "KF-150pro", file IMG_2780.JPG | Daryl | Own photo |
-| img/kf150pro-hook-underside.jpg | Industries, planning section; Contact | Daryl Holtskog, Google Drive folder "KF-150pro", file IMG_2821.JPG | Daryl | Own photo |
-| img/firefighting-bucket-forest.jpg | KF-150Pro, wildfire and firefighting support | https://eauav.com/transport-drones/kf-150/ (file https://eauav.com/wp-content/uploads/2025/12/KF-150-3-消防灭火.webp) | EAUAV (Hangzhou EAUAV Technology Co., Ltd.), a third party, not Zhongce Aviation | Temporary placeholder |
+| img/kf150pro-ground-rear.jpg | about.html, kf-150pro.html | Google Drive "KF-150pro", IMG_2822.jpg | Daryl | Own photo |
+| img/kf150pro-ground-front.jpg | index.html | Google Drive "KF-150pro", IMG_2820.jpg | Daryl | Own photo |
+| img/kf150pro-zhongce-cover.jpg | about.html | Google Drive "KF-150pro", IMG_2780.JPG | Daryl | Own photo |
+| img/kf150pro-hook-underside.jpg | kf-150pro.html | Google Drive "KF-150pro", IMG_2821.JPG | Daryl | Own photo |
+| img/kf150pro-flight.jpg | index.html, kf-150pro.html, products.html | https://drive.google.com/file/d/1cSRHmvlHGu2RWb4K9b15pxXwTaEtgSB6/view (IMG_2605.MOV, 7.0 s) | Daryl | Own video still |
+| img/kf150pro-lift.jpg | index.html | https://drive.google.com/file/d/1cSRHmvlHGu2RWb4K9b15pxXwTaEtgSB6/view (IMG_2605.MOV, 22.8 s) | Daryl | Own video still |
+| img/kf150pro-scale.jpg | kf-150pro.html | https://drive.google.com/file/d/1XEHXTloGZdVwLLXa29VwC2dqLlqbOvfv/view (IMG_2607.MOV, 8.8 s) | Daryl | Own video still |
+| video/hero-takeoff.mp4 | index.html | https://drive.google.com/file/d/1cSRHmvlHGu2RWb4K9b15pxXwTaEtgSB6/view (IMG_2605.MOV) | Daryl | Own video |
+| video/hero-takeoff-mobile.mp4 | index.html | https://drive.google.com/file/d/1cSRHmvlHGu2RWb4K9b15pxXwTaEtgSB6/view (IMG_2605.MOV) | Daryl | Own video; mobile version |
+| img/hero-takeoff-poster.jpg | index.html | https://drive.google.com/file/d/1cSRHmvlHGu2RWb4K9b15pxXwTaEtgSB6/view (IMG_2605.MOV) | Daryl | Own video still; video poster |
+| img/hero-takeoff-mobile-poster.jpg | index.html | https://drive.google.com/file/d/1cSRHmvlHGu2RWb4K9b15pxXwTaEtgSB6/view (IMG_2605.MOV) | Daryl | Own video still; mobile video poster |
+| video/flight-scale.mp4 | index.html | https://drive.google.com/file/d/1XEHXTloGZdVwLLXa29VwC2dqLlqbOvfv/view (IMG_2607.MOV, 23.6–30.6 s) | Daryl | Own video |
+| img/flight-scale-poster.jpg | index.html | https://drive.google.com/file/d/1XEHXTloGZdVwLLXa29VwC2dqLlqbOvfv/view (IMG_2607.MOV) | Daryl | Own video still; video poster |
+| img/firefighting-bucket-forest.jpg | index.html, industries.html, kf-150pro.html | https://eauav.com/transport-drones/kf-150/ (file https://eauav.com/wp-content/uploads/2025/12/KF-150-3-消防灭火.webp) | EAUAV (Hangzhou EAUAV Technology Co., Ltd.), third party | Temporary placeholder |
 | img/favicon.svg | All pages, browser icon | Drawn for this preview | Work Drones preview | Original mark, not a company logo |
 
-Manufacturer line drawings that were on the first publish (img/kf150pro-three-quarter.jpg, img/kf150pro-front-angle.jpg, img/kf150pro-top.jpg) are no longer shown on any page. They remain in img/ unused.
-
-## Edits to Daryl's photos
+## Edits to Daryl's photos and videos
 
 - IMG_2822.jpg: cropped to remove a person at the top edge and background clutter. Light contrast, colour, and brightness correction. Resized and compressed for web.
 - IMG_2820.jpg: cropped to remove a person, a red sign with Chinese text, and a gate. Light contrast, colour, and brightness correction. Resized and compressed for web.
 - IMG_2821.JPG: light crop of the edges. Light contrast, colour, and brightness correction. Resized and compressed for web.
 - IMG_2780.JPG: light crop. Shows the Zhongce Aviation (中测航空) marking, which is the manufacturer of the KF-150Pro. Resized and compressed for web.
+- kf150pro-flight.jpg: selected from nearby frames by sharpness; cropped, light contrast and colour correction, resized and compressed.
+- kf150pro-lift.jpg: selected from nearby frames by sharpness; cropped to remove a structure at the right edge, light brightness, contrast and colour correction, resized and compressed.
+- kf150pro-scale.jpg: selected from nearby frames by sharpness; cropped, blurred the person for privacy, light contrast and colour correction, resized and compressed.
+- Hero video: three segments of IMG_2605.MOV (starting at 6.4 s, 13.6 s and 20.8 s), joined with short crossfades. Light contrast and colour correction. H.264, 30 fps, no audio, faststart. Desktop 1920 px wide; mobile 1280 px wide.
+- Portrait video: IMG_2607.MOV from 23.6 s for 7 seconds. Light contrast and colour correction. H.264, 1080 px wide, 30 fps, no audio, faststart.
 
-No faces remain in the published crops, so no face was blurred. No third-party logo remains in the published crops.
+## Service and contact placeholders
+
+The contact form does not send or store information. Dealer listings outside Alberta, repair and service details, and detailed technical support information are placeholders awaiting confirmation.
 
 ## Firefighting image
 
@@ -57,5 +75,7 @@ The site describes the use (water bucket for initial attack and hot-spot work; h
 | Auto-release drops the rope if it becomes entangled; emergency use only | Operator's manual r14; manufacturer manual V1.1 |
 | No-load hover 16 min; full-load hover 4 min 40 s | Manufacturer manual V1.1; operator's manual r14 |
 | Payload by altitude, from 180 kg at or below 1000 m down to 80 kg at 3500–4500 m | Operator's manual r14 section 3.1.1; manufacturer manual V1.1 |
+| Protection rating IP65, excluding intelligent battery and transport device | KF-150Pro operator's manual, sections on aircraft protection |
+| Fast charging approximately 8 minutes, 30% to 95% | KF-150Pro operator's manual, intelligent battery specifications |
 
 Brief figures that match the older KF-150, not the KF-150Pro, and are not published: coaxial X8, about 76 kg empty, 250 kg MTOW, 150 kg rated payload, 15 m tether. Those KF-150 figures appear on https://eauav.com/transport-drones/kf-150/kf-150-specifications/.

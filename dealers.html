@@ -4,87 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Become a dealer | Work Drones Inc.</title>
-<meta name="description" content="Become a dealer for the Zhongce Aviation KF-150Pro with Work Drones Inc.">
+<meta name="theme-color" content="#08090b">
+<title data-config-text="Dealers | {{COMPANY_NAME}}">Dealers | Work Drones Inc.</title>
+<meta name="description" content="Find a Work Drones dealer in Canada or become a dealer for the Zhongce Aviation KF line." data-config-content="Find a {{BRAND_NAME}} dealer in Canada or become a dealer for the {{MANUFACTURER}} {{PRODUCT_LINE}} line.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/site.css">
+<script src="js/config.js" defer></script>
+<script src="js/site.js" defer></script>
+<noscript><style>.nav{display:block;position:static}.header{position:relative}.submenu[hidden]{display:block!important}.navwrap{height:auto;flex-wrap:wrap;padding:12px 0}.page-hero{padding-top:50px}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="hdr">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Work Drones Inc. home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#e8a317"/><path d="M8 14h24M20 14v6" stroke="#16202b" stroke-width="3" stroke-linecap="round"/><circle cx="9" cy="14" r="3.2" fill="#16202b"/><circle cx="31" cy="14" r="3.2" fill="#16202b"/><path d="M14 24h12l-2 8H16z" fill="#16202b"/></svg><span>Work Drones<small>Inc. &middot; Canada</small></span></a>
-    <button class="menu-btn" aria-controls="nav" aria-expanded="false">Menu</button>
-    <ul class="nav" id="nav"><li><a href="index.html">Home</a></li><li><a href="kf-150pro.html">KF-150Pro</a></li><li><a href="industries.html">Industries</a></li><li><a href="dealers.html" aria-current="page">Dealers</a></li><li><a href="about.html">About</a></li><li><a href="contact.html" class="cta">Book a Demo</a></li></ul>
-  </div>
-</header>
+<header class="header" id="header"><div class="navwrap">
+<a class="brand" href="index.html" aria-label="Work Drones Inc. home" data-config-aria-label="{{COMPANY_NAME}} home"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M5 12h30M20 12v9M9 12v17m22-17v17M9 29h22" fill="none" stroke="#f2b544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="11" r="4" fill="#f2b544" /><circle cx="32" cy="11" r="4" fill="#f2b544" /><path d="M15 23h10l-5 7z" fill="#f2b544" /></svg><span><span data-config="BRAND_NAME">Work Drones</span></span></a>
+<button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">Menu</button>
+<ul class="nav" id="nav">
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-products">Products<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-products" hidden><a href="kf-150pro.html"><span data-config="PRODUCT_NAME">KF-150Pro</span></a><a href="specs.html">Specifications</a><a href="products.html">All products</a></div></li>
+<li><a href="industries.html">Applications</a></li>
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-dealers">Dealers<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-dealers" hidden><a href="dealers.html#find-a-dealer">Find a dealer</a><a href="dealers.html#become-a-dealer">Become a dealer</a></div></li>
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-support">Support<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-support" hidden><a href="support.html">Support overview</a><a href="support.html#repairs">Repairs &amp; service</a><a href="support.html#parts">Parts</a><a href="support.html#warranty">Warranty</a><a href="support.html#training">Training</a><a href="support.html#technical-support">Technical support</a></div></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li class="nav-action"><a href="dealers.html#find-a-dealer">Find a dealer</a></li>
+</ul></div></header>
 <main id="main">
 
-<section class="page-hero">
-  <div class="wrap">
-    <span class="eyebrow">Dealers</span>
-    <h1>Become a dealer</h1>
-    <p>Work Drones Inc. is looking to work with businesses across Canada that want to offer the Zhongce Aviation KF-150Pro to contractors in their area.</p>
-  </div>
-</section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Dealer network</span><h1>Local dealers. Across Canada.</h1><p class="lead"><span data-config="BRAND_NAME">Work Drones</span> distributes the <span data-config="MANUFACTURER">Zhongce Aviation</span> <span data-config="PRODUCT_LINE">KF</span> line through authorized Canadian dealers. Dealers sell the aircraft, arrange demonstrations, and support customers in their region.</p><div class="anchors"><a href="#find-a-dealer">Find a dealer</a><a href="#become-a-dealer">Become a dealer</a></div></div></section>
+<section class="section" id="find-a-dealer"><div class="wrap">
+<div class="head reveal"><span class="eyebrow">Find a dealer</span><h2>Connect with a dealer near you.</h2><p class="lead">Our dealer network is growing. If your province or territory does not yet have a dealer, contact us.</p></div>
+<label class="filter"><span>Filter by province or territory</span><select id="region-filter"><option value="">All provinces and territories</option><option value="BC">British Columbia</option><option value="AB">Alberta</option><option value="SK">Saskatchewan</option><option value="MB">Manitoba</option><option value="ON">Ontario</option><option value="QC">Quebec</option><option value="NB">New Brunswick</option><option value="NS">Nova Scotia</option><option value="PE">Prince Edward Island</option><option value="NL">Newfoundland and Labrador</option><option value="YT">Yukon</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option></select></label>
+<div class="regions" id="regions"><div class="region" data-region="BC"><span class="code">BC</span><h3>British Columbia</h3><p>Dealer coming soon</p><a href="contact.html?region=BC">Contact us →</a></div><div class="region active" data-region="AB"><span class="code">AB / ALBERTA</span><h3><span data-config="DEALER_NAME">Western Work Drones</span></h3><p>Dealer for Alberta</p><a href="mailto:sales@westernworkdrones.ca" data-config-href="mailto:{{DEALER_EMAIL}}"><span data-config="DEALER_EMAIL">sales@westernworkdrones.ca</span></a></div><div class="region" data-region="SK"><span class="code">SK</span><h3>Saskatchewan</h3><p>Dealer coming soon</p><a href="contact.html?region=SK">Contact us →</a></div><div class="region" data-region="MB"><span class="code">MB</span><h3>Manitoba</h3><p>Dealer coming soon</p><a href="contact.html?region=MB">Contact us →</a></div><div class="region" data-region="ON"><span class="code">ON</span><h3>Ontario</h3><p>Dealer coming soon</p><a href="contact.html?region=ON">Contact us →</a></div><div class="region" data-region="QC"><span class="code">QC</span><h3>Quebec</h3><p>Dealer coming soon</p><a href="contact.html?region=QC">Contact us →</a></div><div class="region" data-region="NB"><span class="code">NB</span><h3>New Brunswick</h3><p>Dealer coming soon</p><a href="contact.html?region=NB">Contact us →</a></div><div class="region" data-region="NS"><span class="code">NS</span><h3>Nova Scotia</h3><p>Dealer coming soon</p><a href="contact.html?region=NS">Contact us →</a></div><div class="region" data-region="PE"><span class="code">PE</span><h3>Prince Edward Island</h3><p>Dealer coming soon</p><a href="contact.html?region=PE">Contact us →</a></div><div class="region" data-region="NL"><span class="code">NL</span><h3>Newfoundland and Labrador</h3><p>Dealer coming soon</p><a href="contact.html?region=NL">Contact us →</a></div><div class="region" data-region="YT"><span class="code">YT</span><h3>Yukon</h3><p>Dealer coming soon</p><a href="contact.html?region=YT">Contact us →</a></div><div class="region" data-region="NT"><span class="code">NT</span><h3>Northwest Territories</h3><p>Dealer coming soon</p><a href="contact.html?region=NT">Contact us →</a></div><div class="region" data-region="NU"><span class="code">NU</span><h3>Nunavut</h3><p>Dealer coming soon</p><a href="contact.html?region=NU">Contact us →</a></div></div>
+</div></section>
 
-<section>
-  <div class="wrap split">
-    <div>
-      <h2>Working together</h2>
-      <p>Contractors do best with a dealer who knows their work and is there when they need help. If you already work with pipeline, powerline, forestry, construction, or remote-camp customers, you may be a good fit to bring the KF-150Pro to them.</p>
-      <p>Tell us your vision for serving customers in your region, and we will talk about how we can work together.</p>
-      <div class="btns"><a class="btn btn-primary" href="contact.html#vision">Tell us your vision</a><a class="btn btn-outline" href="contact.html">Book a Demo</a></div>
-    </div>
-    <figure class="figure" style="margin:0">
-      <img src="img/kf150pro-ground-rear.jpg" alt="Zhongce Aviation KF-150Pro heavy-lift drone on the ground, seen from the rear" width="1400" height="646" loading="lazy">
-    </figure>
-  </div>
-</section>
+<section class="section fire" id="become-a-dealer"><div class="wrap">
+<div class="head reveal"><span class="eyebrow">Become a dealer</span><h2>Represent the <span data-config="PRODUCT_LINE">KF</span> line in your region.</h2><p class="lead">We are looking for Canadian businesses that know their local industries and want to offer heavy-lift cargo drones to contractors.</p></div>
+<div class="grid g3"><div class="card reveal"><span class="card-num">01</span><h3>Protected territory</h3><p>Discuss a protected sales territory for your dealership with <span data-config="BRAND_NAME">Work Drones</span>.</p></div><div class="card reveal"><span class="card-num">02</span><h3>Routed leads</h3><p><span data-config="BRAND_NAME">Work Drones</span> routes customer inquiries to dealers in the relevant region.</p></div><div class="card reveal"><span class="card-num">03</span><h3>Training</h3><p>Receive training on the aircraft and its lifting system to support your customers.</p></div><div class="card reveal"><span class="card-num">04</span><h3>Parts and warranty support</h3><p>Work with <span data-config="BRAND_NAME">Work Drones</span> on spare parts and warranty support for the aircraft you sell.</p></div><div class="card reveal"><span class="card-num">05</span><h3>Demo units</h3><p>Discuss access to demo units for showing prospective customers how the aircraft works.</p></div>
+<div class="card featured-card reveal"><span class="card-num">06</span><h3>Talk with us</h3><p>Tell us about your business, your customers, and the region you serve.</p><a class="textlink" href="contact.html?interest=dealer">Become a dealer<span aria-hidden="true">→</span></a></div></div>
+</div></section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="sec-head"><h2>How it works</h2></div>
-    <ol class="steps">
-      <li><h3>Tell us about your business</h3><p>Let us know where you work, the customers you serve, and what you would like to offer them.</p></li>
-      <li><h3>See the KF-150Pro</h3><p>Book a Demo to see the aircraft, its lifting system, and how it handles loads.</p></li>
-      <li><h3>Plan how to support customers</h3><p>Talk with us about training, service, parts, and helping customers with Transport Canada SFOC applications for flights over 150 kg.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>Interested in becoming a dealer?</h2>
-    <p>Tell us your vision for your region and the customers you serve.</p>
-    <div class="btns"><a class="btn btn-primary" href="contact.html">Book a Demo</a><a class="btn btn-ghost" href="contact.html#vision">Tell us your vision</a></div>
-  </div>
-</section>
+<section class="section"><div class="wrap">
+<div class="head reveal"><span class="eyebrow">How it starts</span><h2>Getting to know your business.</h2></div>
+<div class="grid g3">
+<div class="card reveal"><span class="card-num">01</span><h3>Tell us your vision</h3><p>Share where you work, the customers you serve, and what you would like to offer them.</p></div>
+<div class="card reveal"><span class="card-num">02</span><h3>Book a Demo</h3><p>See the <span data-config="PRODUCT_NAME">KF-150Pro</span>, its lifting system, and how it handles a suspended load.</p></div>
+<div class="card reveal"><span class="card-num">03</span><h3>Discuss the dealership</h3><p>Talk through territory, training, parts, warranty, and how to support customers in your area.</p></div>
+</div>
+<div class="actions"><a class="btn primary" href="contact.html?interest=dealer">Tell us your vision<span aria-hidden="true">↗</span></a><a class="btn ghost" href="contact.html?interest=demo">Book a Demo</a></div>
+</div></section>
 
 </main>
-<footer class="ftr">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <h3>Work Drones Inc.</h3>
-        <p>Canadian distributor of the Zhongce Aviation KF-150Pro heavy-lift cargo drone.</p>
-      </div>
-      <div>
-        <h3>Pages</h3>
-        <ul><li><a href="index.html">Home</a></li><li><a href="kf-150pro.html">KF-150Pro</a></li><li><a href="industries.html">Industries</a></li><li><a href="dealers.html">Dealers</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <ul>
-          <li><a href="mailto:sales@westernworkdrones.ca">sales@westernworkdrones.ca</a></li>
-          <li><a href="contact.html">Book a Demo</a></li>
-          <li><a href="dealers.html">Become a dealer</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="legal">&copy; <span id="yr">2026</span> Work Drones Inc. Flying an aircraft over 150 kg total weight in Canada requires a Transport Canada Special Flight Operations Certificate (SFOC).</div>
-  </div>
-</footer>
-<script src="js/site.js"></script>
+<footer><div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="index.html"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M5 12h30M20 12v9M9 12v17m22-17v17M9 29h22" fill="none" stroke="#f2b544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="11" r="4" fill="#f2b544" /><circle cx="32" cy="11" r="4" fill="#f2b544" /><path d="M15 23h10l-5 7z" fill="#f2b544" /></svg><span><span data-config="BRAND_NAME">Work Drones</span></span></a>
+<p><span data-config="COMPANY_NAME">Work Drones Inc.</span> is the Canadian distributor of the <span data-config="MANUFACTURER">Zhongce Aviation</span> <span data-config="PRODUCT_LINE">KF</span> line. Aircraft are sold through authorized Canadian dealers.</p>
+<p><a href="mailto:sales@westernworkdrones.ca" data-config-href="mailto:{{CONTACT_EMAIL}}"><span data-config="CONTACT_EMAIL">sales@westernworkdrones.ca</span></a></p></div>
+<div><h3>Products</h3><ul><li><a href="kf-150pro.html"><span data-config="PRODUCT_NAME">KF-150Pro</span></a></li><li><a href="specs.html">Specifications</a></li><li><a href="products.html">All products</a></li><li><a href="industries.html">Applications</a></li></ul></div>
+<div><h3>Dealers</h3><ul><li><a href="dealers.html#find-a-dealer">Find a dealer</a></li><li><a href="dealers.html#become-a-dealer">Become a dealer</a></li><li><a href="contact.html?interest=demo">Book a Demo</a></li></ul></div>
+<div><h3>Support</h3><ul><li><a href="support.html#repairs">Repairs &amp; service</a></li><li><a href="support.html#parts">Parts</a></li><li><a href="support.html#warranty">Warranty</a></li><li><a href="support.html#training">Training</a></li><li><a href="support.html#technical-support">Technical support</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html#vision">Tell us your vision</a></li></ul></div>
+</div>
+<div class="footer-bottom"><span>© <span id="yr">2026</span> <span data-config="COMPANY_NAME">Work Drones Inc.</span></span><span>In Canada, flights with an aircraft over 150 kg total weight require a Transport Canada Special Flight Operations Certificate (SFOC). Authorized dealers can help with the application.</span></div>
+</div></footer>
 </body>
 </html>
