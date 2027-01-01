@@ -114,3 +114,9 @@ Daryl suggested borrowing videos from the EAUAV YouTube channel for now. Two cli
 | https://www.youtube.com/watch?v=KjOpHubWZ7Q | Live Demo: KF-150 Heavy-Lift Drone Survives Extreme 150kg Sway Test | EAUAV (https://www.youtube.com/channel/UCgGaAb5Yh0JhxXosvpmvm6w) | Not embedded. Temporary third-party placeholder candidate — replace |
 
 They were not embedded because the YouTube player shows the channel name EAUAV and the video titles on the page, and the visible site must not name EAUAV. No video files were downloaded onto the site.
+
+## Knowledge Hub field-tip articles
+
+The Knowledge Hub articles on flight safety and return-to-home, calibration, weather, video link range, RTK and GPS, attitude mode, batteries, sling-scale taring, insurance, and emergency rope and equipment drops are written for this preview. They do not embed third-party videos or screenshots.
+
+Figures that may be model-specific are described as field experience with the KF-150 series, with a note to check the KF-150Pro manual. The emergency rope article covers dropping rope or equipment only. It does not describe carrying a person.

@@ -1,0 +1,125 @@
+<!doctype html>
+    <html lang="zh-Hans">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#08090b">
+    <title data-config-text="电池：存放、指示灯与低电量 | {{COMPANY_NAME}}">电池：存放、指示灯与低电量 | Work Drones Inc.</title>
+    <meta name="description" content="电池存放、指示灯状态表，以及 KF-150 系列实操中的低电量阈值，并提醒查阅 KF-150Pro 手册。" data-config-content="电池存放、指示灯状态表，以及 KF-150 系列实操中的低电量阈值，并提醒查阅 {{PRODUCT_NAME}} 手册。">
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/site.css">
+    <script src="../js/config.js" defer></script>
+    <script src="../js/site.js" defer></script>
+    <noscript><style>.nav{display:block;position:static}.header{position:relative}.submenu[hidden]{display:block!important}.navwrap{height:auto;flex-wrap:wrap;padding:12px 0}.page-hero{padding-top:50px}</style></noscript>
+    <link rel="alternate" hreflang="en" href="../knowledge-batteries.html">
+<link rel="alternate" hreflang="zh-Hans" href="knowledge-batteries.html">
+<link rel="alternate" hreflang="x-default" href="../knowledge-batteries.html">
+</head>
+    <body>
+    <a class="skip" href="#main">跳至主要内容</a>
+    <header class="header" id="header"><div class="navwrap">
+<a class="brand" href="index.html" aria-label="Work Drones Inc.首页" data-config-aria-label="{{COMPANY_NAME}}首页"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M5 12h30M20 12v9M9 12v17m22-17v17M9 29h22" fill="none" stroke="#f2b544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="11" r="4" fill="#f2b544" /><circle cx="32" cy="11" r="4" fill="#f2b544" /><path d="M15 23h10l-5 7z" fill="#f2b544" /></svg><span><span data-config="BRAND_NAME">Work Drones Inc.</span></span></a>
+<div class="header-tools"><div class="lang-switch" role="group" aria-label="切换语言"><a href="../knowledge-batteries.html" lang="en" hreflang="en" data-lang-switch>EN</a><span aria-hidden="true">/</span><a href="knowledge-batteries.html" lang="zh-Hans" hreflang="zh-Hans" data-lang-switch aria-current="true">中文</a></div><button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">菜单</button></div>
+<ul class="nav" id="nav">
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-products">产品<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-products" hidden><a href="kf-150pro.html"><span data-config="PRODUCT_NAME">KF-150Pro</span></a><a href="specs.html">技术规格</a><a href="products.html">全部产品</a></div></li>
+<li><a href="industries.html">应用场景</a></li>
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-dealers">经销商<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-dealers" hidden><a href="dealers.html#find-a-dealer">查找经销商</a><a href="dealers.html#become-a-dealer">成为经销商</a></div></li>
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-support">售后支持<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-support" hidden><a href="support.html">支持概览</a><a href="support.html#repairs">维修与保养</a><a href="support.html#parts">零部件</a><a href="support.html#warranty">保修</a><a href="support.html#training">培训</a><a href="support.html#training-education">培训与教育</a><a href="support.html#technical-support">技术支持</a></div></li>
+<li><a href="knowledge.html" aria-current="page">知识中心</a></li>
+<li><a href="about.html">关于我们</a></li>
+<li><a href="contact.html">联系我们</a></li>
+<li class="nav-action"><a href="dealers.html#find-a-dealer">查找经销商</a></li>
+</ul></div></header>
+    <main id="main">
+    
+<section class="page-hero"><div class="wrap"><span class="eyebrow">知识中心 / 维护</span><h1>电池：存放、指示灯与低电量</h1><p class="lead">存放造成的损坏，多数是因为电池放得太空。在认定电池已经损坏之前，先看指示灯；在电量过低之前就返航。</p><p class="crumb"><a href="knowledge.html">知识中心</a></p></div></section>
+<section class="section article-section"><div class="wrap article-layout">
+<article class="article-body">
+
+<p class="lead">重载电池的损坏常常发生在存放期间，而不是飞行中。电池几乎放空后可能进入锁定状态，深度放电的电池也可能永久损坏。</p>
+<p class="note-inline">本文中的数值来自 KF-150 系列的实操经验。<span data-config="PRODUCT_NAME">KF-150Pro</span> 的阈值和设置可能不同，采用前请查阅 <span data-config="PRODUCT_NAME">KF-150Pro</span> 手册。</p>
+
+<h2>存放</h2>
+<p>锂电池即使关机也会缓慢自放电。KF-150 系列的实操经验认为，每月自放电约为 2–5%。如果存放时电量低于约 10%，电芯可能在几个月内降到 2.5 V 或更低。电池管理系统随后可能将电池锁定在休眠状态，使其无法开机或充电。</p>
+<p>电压过低时，电芯内部可能受损，进而导致鼓包、内阻升高和容量永久下降。</p>
+<ul class="check-list">
+<li>如果电池将闲置超过 10 天，请以 40–60% 的电量存放。按这一实操经验，约 60%、显示为 3 格时，单节电压约为 3.8–3.85 V。</li>
+<li>不要满电存放，也不要空电存放。</li>
+<li>每 1–2 个月检查一次存放的电池。如果电量低于 30%，补充到 50–60%。</li>
+<li>每 3 个月做一次完整的充放电，然后把电量降到约 65% 再存放。</li>
+<li>将电池存放在 15–25 °C、干燥通风的地方，避免日晒和高温。</li>
+<li>不要把电池留在车内。夏季封闭车厢的温度可能超过 60 °C。</li>
+<li>长期存放时，把电池从飞行器中取出，避免待机耗电把电池放空。</li>
+</ul>
+
+<h2>如果电池无法充电</h2>
+<p>电池无法充电时，不要强行充电。如果只是轻度休眠，电压仍在安全范围，且没有鼓包、漏液或损坏，正常充电后可能恢复。</p>
+<p>严重过放则不同：电芯低于 1.5 V、出现鼓包，或电芯之间的压差超过 1 V。这属于硬件损坏。不要强行处理，因为有起火风险。应交给有资质的维修人员处理，也不要拆开电池。</p>
+
+<h2>充电</h2>
+<ul class="check-list">
+<li>使用原装充电器。第三方充电器可能与电池管理系统通信不良，并加大电芯之间的不平衡。</li>
+<li>仅在 5 °C 至 40 °C 之间充电。</li>
+<li>冬季应让较冷的电池回暖到 5 °C 以上再充电。实操经验建议等待 20–30 分钟。</li>
+<li>夏季电池晒过之后，先让它冷却。</li>
+<li>不要让重载电池在无人看管的情况下过夜充电。</li>
+</ul>
+<p>低温天气下，使用前保持电池温暖；电池仍然很冷，或飞行后仍然很热时，不要充电。参见 <a href="knowledge-weather.html">天气与雨中飞行</a>.</p>
+
+<h2>指示灯</h2>
+<p>四个指示灯用于显示充电状态和故障。灯在闪烁，不一定表示电池已经报废。1 号灯位于电源按钮旁边，2、3、4 号灯依次向左排列。注意是哪一盏灯在闪，以及每秒闪 2 次还是 3 次。</p>
+<div class="table-wrap"><table class="light-table">
+<thead><tr><th>灯光状态</th><th>含义</th><th>处理方法</th></tr></thead>
+<tbody>
+<tr><td>灯光依次流动</td><td>正常充电。流动越快，表示充电越快。</td><td>无需处理。</td></tr>
+<tr><td>单盏灯单独闪烁</td><td>电池保护机制已触发。</td><td>根据下面各行的位置和闪烁频率判断。</td></tr>
+<tr><td>2 号灯，每秒闪 2 次</td><td>充电电流过高。</td><td>先换用兼容的充电器和电源线试试。</td></tr>
+<tr><td>2 号灯，每秒闪 3 次</td><td>充电短路或内部通信故障。</td><td>如果仍然每秒闪 3 次，请将电池送修。</td></tr>
+<tr><td>3 号灯，每秒闪 2 次</td><td>过充，或电池电压过高。</td><td>把电池装入飞行器，开机放电到 1 格，然后再充电。</td></tr>
+<tr><td>3 号灯，每秒闪 3 次</td><td>充电器输出电压过高。</td><td>把电池装入飞行器，开机放电到 1 格，然后再充电。</td></tr>
+<tr><td>4 号灯，每秒闪 2 次</td><td>温度过低。</td><td>冬季充电前先让电池回暖。</td></tr>
+<tr><td>4 号灯，每秒闪 3 次</td><td>温度过高。</td><td>降落后不要立即给发热的电池充电。先静置 10–20 分钟。</td></tr>
+<tr><td>4 盏灯全部快速闪烁</td><td>电池已损坏。</td><td>送修处理。不要自行维修。</td></tr>
+<tr><td>2 号灯和 3 号灯常亮</td><td>固件升级失败。</td><td>充电到 75% 以上，然后重新升级。</td></tr>
+<tr><td>3 号灯和 4 号灯闪 3 次后熄灭，并重复</td><td>通信故障。</td><td>重新插好接头。如果仍然如此，请将电池送修。</td></tr>
+</tbody>
+</table></div>
+<p>不要强行给故障电池充电，也不要用故障电池飞行。</p>
+
+<h2>飞行中的低电量</h2>
+<p>每次起飞都使用满电电池，估算距离，并保留足够往返的电量。</p>
+<ul class="check-list">
+<li>电量到 30% 时，准备返航。</li>
+<li>电量到 20% 时，立即返航。不要继续作业。</li>
+<li>电量低于 5% 时，飞行器会在当前位置强制降落，那里可能是道路、人群、森林或水面。</li>
+</ul>
+<p>在仍有余量时就规划返航。把电池用到强制降落，会危及飞行器和地面人员。一次深度过放也可能损坏电池。</p>
+<p class="related-line">相关内容： <a href="knowledge-weather.html">天气与雨中飞行</a>, <a href="support.html#parts">零部件</a>.</p>
+
+</article>
+<aside class="article-side reveal"><h2>更多指南</h2><ul class="guide-links"><li><a href="knowledge-weather.html">天气与雨中飞行</a></li><li><a href="knowledge-calibration.html">飞控校准</a></li><li><a href="knowledge.html">知识中心</a></li></ul><p><a class="textlink" href="knowledge.html">返回知识中心<span aria-hidden="true">→</span></a></p></aside>
+</div></section>
+<section class="cta"><div class="wrap cta-box reveal">
+<span class="eyebrow"><span data-config="BRAND_NAME">Work Drones Inc.</span> / 加拿大</span>
+<h2>让重载飞行走进您的身边。</h2>
+<p>直接联系<span data-config="BRAND_NAME">Work Drones Inc.</span>，或查找加拿大授权经销商，亲身体验 <span data-config="PRODUCT_NAME">KF-150Pro</span>。如希望在您所在地区代理 <span data-config="PRODUCT_LINE">KF</span>系列产品，也欢迎咨询我们。</p>
+<div class="actions"><a class="btn primary" href="contact.html?interest=sales">联系销售<span aria-hidden="true">↗</span></a><a class="btn ghost" href="dealers.html#find-a-dealer">查找经销商</a><a class="btn ghost" href="dealers.html#become-a-dealer">成为经销商</a></div>
+</div></section>
+
+    </main>
+    <footer><div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="index.html"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M5 12h30M20 12v9M9 12v17m22-17v17M9 29h22" fill="none" stroke="#f2b544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="11" r="4" fill="#f2b544" /><circle cx="32" cy="11" r="4" fill="#f2b544" /><path d="M15 23h10l-5 7z" fill="#f2b544" /></svg><span><span data-config="BRAND_NAME">Work Drones Inc.</span></span></a>
+<p><span data-config="COMPANY_NAME">Work Drones Inc.</span>是<span data-config="MANUFACTURER">Zhongce Aviation</span> <span data-config="PRODUCT_LINE">KF</span>系列产品的加拿大分销商。飞行器由<span data-config="COMPANY_NAME">Work Drones Inc.</span>直接销售，并通过加拿大授权经销商销售。</p>
+<p><a href="mailto:sales@westernworkdrones.ca" data-config-href="mailto:{{CONTACT_EMAIL}}"><span data-config="CONTACT_EMAIL">sales@westernworkdrones.ca</span></a></p></div>
+<div><h3>产品</h3><ul><li><a href="kf-150pro.html"><span data-config="PRODUCT_NAME">KF-150Pro</span></a></li><li><a href="specs.html">技术规格</a></li><li><a href="products.html">全部产品</a></li><li><a href="industries.html">应用场景</a></li></ul></div>
+<div><h3>经销商</h3><ul><li><a href="dealers.html#find-a-dealer">查找经销商</a></li><li><a href="dealers.html#become-a-dealer">成为经销商</a></li><li><a href="contact.html?interest=demo">预约演示</a></li></ul></div>
+<div><h3>售后支持</h3><ul><li><a href="support.html#repairs">维修与保养</a></li><li><a href="support.html#parts">零部件</a></li><li><a href="support.html#warranty">保修</a></li><li><a href="support.html#training">培训</a></li><li><a href="support.html#training-education">培训与教育</a></li><li><a href="support.html#technical-support">技术支持</a></li></ul></div>
+<div><h3>公司</h3><ul><li><a href="knowledge.html">知识中心</a></li><li><a href="about.html">关于我们</a></li><li><a href="contact.html">联系我们</a></li><li><a href="contact.html#vision">讲述您的需求</a></li></ul></div>
+</div>
+<div class="footer-bottom"><span>© <span id="yr">2026</span> <span data-config="COMPANY_NAME">Work Drones Inc.</span></span><span>在加拿大，飞行总重量超过 150 kg 的飞行器需要取得加拿大交通部（Transport Canada）颁发的特殊飞行作业证书（SFOC）。授权经销商可协助申请。</span></div>
+</div></footer>
+    </body>
+    </html>
+    

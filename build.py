@@ -182,7 +182,7 @@ def dropdown(id, label, items):
 
 def nav(current):
     def a(h, t, cls=""):
-        cur = ' aria-current="page"' if current == h else ""
+        cur = ' aria-current="page"' if current == h or (h == "knowledge.html" and current.startswith("knowledge-")) else ""
         return f'<li{cls}><a href="{h}"{cur}>{t}</a></li>'
     products = dropdown("menu-products","Products",[("kf-150pro.html",P),("specs.html","Specifications"),("products.html","All products")])
     dealers = dropdown("menu-dealers","Dealers",[("dealers.html#find-a-dealer","Find a dealer"),("dealers.html#become-a-dealer","Become a dealer")])
@@ -624,13 +624,373 @@ pages["contact.html"] = ("Contact",f"Contact {CO} about the {P}, a demonstration
 TC_SPECIAL = "https://tc.canada.ca/en/aviation/drone-safety/drone-pilot-licensing/get-permission-special-drone-operations"
 TC_MEDIUM = "https://tc.canada.ca/en/aviation/drone-safety/drone-pilot-licensing/get-permission-special-drone-operations/higher-risk-environments"
 
+# Knowledge Hub field-tip articles. Inserted into build.py before the page loop.
+
+def guide_links(items):
+    return '<ul class="guide-links">' + "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in items) + "</ul>"
+
+SERIES_NOTE = '<p class="note-inline">Figures in this article come from field experience with the KF-150 series. Thresholds and settings can differ on the ' + P + ', so check the ' + P + ' manual before relying on them.</p>'
+
+TC_CARS = "https://tc.canada.ca/en/aviation/drone-safety"
+
+def article_page(slug, eyebrow, title, lead, description, body, related):
+    rel = guide_links(related)
+    pages[slug] = (title, description, f'''
+{pagehero(eyebrow, title, lead, '<p class="crumb"><a href="knowledge.html">Knowledge Hub</a></p>')}
+<section class="section article-section"><div class="wrap article-layout">
+<article class="article-body">
+{body}
+</article>
+<aside class="article-side reveal"><h2>More guides</h2>{rel}<p><a class="textlink" href="knowledge.html">Back to the Knowledge Hub<span aria-hidden="true">→</span></a></p></aside>
+</div></section>
+{cta()}
+''')
+
+CANADA_RULES = f'''<h2>Rules in Canada</h2>
+<p>Drone operations in Canada fall under Part IX of the Canadian Aviation Regulations, administered by Transport Canada. An aircraft with a total weight over 150 kg needs a Transport Canada Special Flight Operations Certificate (SFOC). Plan each site so the flight stays within the certificate and the conditions that apply to it.</p>
+<p><a class="textlink" href="{TC_SPECIAL}">Transport Canada: Get permission for special drone operations<span aria-hidden="true">→</span></a></p>'''
+
+article_page(
+"knowledge-flight-safety.html",
+"Knowledge Hub / Safety",
+"Flight safety and return-to-home",
+"Set up return-to-home for the site you are on today, and keep people clear of the propellers and the load.",
+f"Return-to-home checks at a new work site, propeller and takeoff safety, and pre-flight and post-flight checklists for the {P}.",
+f'''
+<p class="lead">Return-to-home is only as safe as the settings behind it. A return altitude that cleared every obstacle at the last site can be too low for the wires, slopes, or cranes at the next one.</p>
+
+<h2>Reset return-to-home at every new site</h2>
+<p>Before hoisting starts at a new work site, review the return altitude and the action the aircraft takes if the control link is lost. Do not assume the values from the previous site still fit.</p>
+<p>If the link drops and those settings are out of date, two things can happen. The aircraft may hold its position until the battery runs down and then descend. Or it may fly back at the old return altitude and meet a power line, rising ground, or a tower crane on the way.</p>
+<p>A short test flight at the new site is the practical check. Confirm the return altitude clears the highest obstacle on the route home, and confirm what the aircraft will do if the signal is lost, before any load is lifted.</p>
+
+<h2>Propellers and the takeoff position</h2>
+<p>Treat the propellers as dangerous until they have completely stopped, including when the aircraft is sitting on the ground or holding a steady hover. Blades on a heavy-lift aircraft can cause severe injury.</p>
+<p>At takeoff, stand behind the aircraft and face its tail. The stick directions match that viewpoint. From the front or the side, left and right can feel reversed, which raises the chance of flying toward the crew.</p>
+<p>Keep ground crew at least 10 m back from the unloading point. If swing damping does not hold the load steady, a swinging heavy load carries a great deal of force.</p>
+
+<h2>Pre-flight checklist</h2>
+<ul class="check-list">
+<li>Review the return altitude and lost-link behaviour for this site, and test them before hoisting.</li>
+<li>Clear straps, tape, and other loose material from the takeoff area so the rotors cannot draw it in.</li>
+<li>Inspect the propellers for damage.</li>
+<li>Check that the takeoff and landing area is open enough for the aircraft.</li>
+<li>Confirm the pilot will stand behind the aircraft, and that ground crew know to stay at least 10 m from the unloading point.</li>
+<li>Check the battery charge and the weather before committing to the flight.</li>
+</ul>
+
+<h2>Post-flight checklist</h2>
+<ul class="check-list">
+<li>Wait until the propellers have fully stopped before anyone approaches.</li>
+<li>Look over the propellers, arms, hook, and rope for damage from the flight.</li>
+<li>Note any drift, warning, or unusual behaviour so it can be checked before the next flight.</li>
+<li>Remove the batteries if the aircraft will sit unused, and store them as described in the battery guide.</li>
+</ul>
+
+{CANADA_RULES}
+<p class="related-line">Related: <a href="knowledge-attitude-mode.html">GPS loss and attitude mode</a>, <a href="knowledge-batteries.html">Batteries</a>.</p>
+''',
+[("knowledge-calibration.html","Flight controller calibration"),("knowledge-attitude-mode.html","GPS loss and attitude mode"),("knowledge-batteries.html","Batteries"),("knowledge.html","Knowledge Hub")]
+)
+
+article_page(
+"knowledge-calibration.html",
+"Knowledge Hub / Maintenance",
+"Flight controller calibration",
+"Calibration tells the flight controller what level really is. Skipping it can leave the aircraft drifting.",
+f"When to calibrate the {P} flight controller, and how to set up the calibration.",
+f'''
+<p class="lead">The flight controller uses calibration to learn the aircraft's true level attitude. Flying without it is a bit like weighing on a scale that was never zeroed: the aircraft can drift, and its attitude can be unstable.</p>
+
+<h2>When to calibrate</h2>
+<ul class="check-list">
+<li>Before the first flight of a new aircraft that is still on its factory settings.</li>
+<li>After a part is replaced, such as a motor or a propeller, or after a lifting payload is added, because the centre of gravity changes.</li>
+<li>When you take over an aircraft someone else has been flying, even if they report no problems.</li>
+<li>When the aircraft keeps drifting to one side in a hover and trim does not correct it.</li>
+<li>After a hard impact, even if nothing looks damaged.</li>
+</ul>
+
+<h2>How to set it up</h2>
+<p>Calibrate on flat, level ground, away from metal that could interfere. Follow the steps in the manual exactly rather than improvising. The process takes a few minutes.</p>
+<p>If drift continues after calibration, stop and have the aircraft checked before flying with a load.</p>
+<p class="related-line">Related: <a href="knowledge-flight-safety.html">Flight safety and return-to-home</a>, <a href="support.html#repairs">Repairs and service</a>.</p>
+''',
+[("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge-sling-scale.html","Taring the sling scale"),("knowledge.html","Knowledge Hub")]
+)
+
+article_page(
+"knowledge-weather.html",
+"Knowledge Hub / Operations",
+"Weather and flying in rain",
+"If rain makes the aircraft stop and hover, leave the protections on and do not force the flight.",
+f"What a protective hover in rain means, how to respond, and cold-weather battery care for {P} operations.",
+f'''
+<p class="lead">Rain and mist can be mistaken for obstacles. The aircraft may brake and hold a hover. That response means the conditions are outside what the sensors can handle safely, not that the aircraft has failed.</p>
+
+<h2>Keep obstacle avoidance on</h2>
+<p>Do not switch off the obstacle-avoidance system to push through rain, and do not brake hard and force a turn. Rain reduces what radar and cameras can see, positioning can drift, and a single power line can be enough to cause a crash.</p>
+
+<h2>If the aircraft stops in rain</h2>
+<ol class="step-list">
+<li>Keep the sticks steady. Decide whether the stop is rain interference or a real fault, and watch the rain, the signal, and the battery.</li>
+<li>Do not force the flight. From an open, safe position, wait for the rain to ease, or return home carefully.</li>
+<li>If you have to intervene, leave the protections on. Confirm there are no obstacles and that you have a clear line of sight, make only small, slow inputs as the manufacturer advises, and keep enough battery and room to retreat.</li>
+</ol>
+<p>Unless the job is urgent, do not fly in rain. The aircraft and the people below it are not worth the risk of rushing.</p>
+
+<h2>Cold weather and batteries</h2>
+<p>Cold reduces how well a lithium battery can deliver power. As general good practice, keep batteries out of the cold until they are needed, and let a cold pack warm up before charging rather than charging it straight from the cold. Do not charge a pack that is hot from a flight until it has cooled. Store batteries indoors, in a dry place, and not in a vehicle.</p>
+{SERIES_NOTE}
+<p>Field experience with the KF-150 series gives these charging limits: charge only between 5 °C and 40 °C, and in winter let a cold pack warm above 5 °C before charging. A pack that is too cold or too hot can show a temperature warning on its indicator lights.</p>
+<p class="related-line">Related: <a href="knowledge-batteries.html">Batteries</a>, <a href="knowledge-video-link.html">Video link range</a>.</p>
+''',
+[("knowledge-batteries.html","Batteries"),("knowledge-video-link.html","Video link range"),("knowledge.html","Knowledge Hub")]
+)
+
+article_page(
+"knowledge-video-link.html",
+"Knowledge Hub / Operations",
+"Video link range",
+"A rated range assumes ideal conditions. Trees, hills, and interference can shorten the video link a great deal.",
+f"Why the video link on a heavy-lift drone can drop well short of its rated range, and how to plan for that.",
+f'''
+<p class="lead">A lagging or lost video picture does not necessarily mean the aircraft is faulty. The link depends on distance, on what lies between the controller and the aircraft, and on radio interference.</p>
+
+<h2>Why the link falls short</h2>
+<p>A rated range, such as 2 km, is a figure for ideal conditions. In the field, the picture can lag, break up, or drop, and return-to-home can start, at only a few hundred metres.</p>
+<ul class="check-list">
+<li><strong>Distance.</strong> The signal weakens as the aircraft flies farther away. Field experience with the KF-150 series notes that one tree canopy costs a few dB, and dense forest can cost 30 dB or more, which can cut the effective range to about one thirtieth.</li>
+<li><strong>Obstructions.</strong> Buildings, forest, and hillsides block the path between the aircraft and the controller. This is common on mountain sites and in valleys, where the aircraft can look fine while the signal is already blocked.</li>
+<li><strong>Interference.</strong> Nearby radio sources make the picture lag and jump, and they increase delay.</li>
+<li><strong>The site itself.</strong> Terrain and surroundings combine these effects, so the usable range changes from one site to the next.</li>
+</ul>
+
+<h2>Planning the link</h2>
+<ul class="check-list">
+<li>Walk or review the route before flying. Keep a clear line of sight, and avoid flying behind forest, buildings, or hills.</li>
+<li>Fly high enough to stay above surrounding obstacles where the site allows it.</li>
+<li>Stay away from cell towers, large buildings with heavy Wi-Fi use, and other drones.</li>
+<li>In complex terrain, do not fly out to the maximum range.</li>
+<li>Watch the signal strength on the controller. If it drops, adjust the antenna angle and how you hold the controller.</li>
+<li>If the signal falls sharply, climb and change heading first. If it does not recover, return home.</li>
+<li>At a new site, start with a short-range test and extend the distance gradually.</li>
+</ul>
+{SERIES_NOTE}
+<p class="related-line">Related: <a href="knowledge-flight-safety.html">Flight safety and return-to-home</a>, <a href="knowledge-weather.html">Weather and flying in rain</a>.</p>
+''',
+[("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge-rtk-gps.html","RTK and GPS"),("knowledge.html","Knowledge Hub")]
+)
+
+article_page(
+"knowledge-rtk-gps.html",
+"Knowledge Hub / Lift planning",
+"RTK and GPS for sling work",
+"Ordinary GPS is approximate. RTK gives the tighter position that placing a slung load needs, but it does not replace site planning.",
+f"How ordinary GPS and RTK differ for sling loads, and what RTK does not handle on the {P}.",
+f'''
+<p class="lead">GPS gives a rough position. RTK is used when the load has to arrive at a specific point.</p>
+
+<h2>What ordinary GPS can and cannot do</h2>
+<p>With a good signal, ordinary GPS can be off by a few metres. Buildings, and reflections in valleys, can make the error larger. That is acceptable for general flying, but a few metres matters when a slung load of rebar, cement, gravel, equipment, or supplies has to be set down in a tight spot.</p>
+<p>That error can put the load into a wall, a tree, a power line, or the wrong place. The risk is higher in valleys, in gusty wind, and when the load is swinging.</p>
+
+<h2>What RTK adds</h2>
+<p>RTK uses a ground base station at a precisely known point to send corrections in real time, which supports centimetre-level positioning. Routes can be steadier, the hover more precise, and the drop point easier to control on a platform, a hopper, or a marked spot.</p>
+<p>The {P} supports RTK high-precision positioning for planned routes.</p>
+
+<h2>What RTK does not do</h2>
+<p>RTK does not avoid obstacles by itself, and it does not judge wind, payload, centre of gravity, rope swing, or hazards on the site. A successful lift still depends on matching the aircraft to the load, the pilot's experience, direction from the ground crew, the weather, and a survey of the site.</p>
+<p>Ordinary GPS is enough for simple flying. Construction transfers, moving material in the mountains, and emergency supply work need careful positioning, planned routes, controlled drop points, and backup plans.</p>
+<p class="related-line">Related: <a href="knowledge-attitude-mode.html">GPS loss and attitude mode</a>, <a href="knowledge-sling-scale.html">Taring the sling scale</a>.</p>
+''',
+[("knowledge-attitude-mode.html","GPS loss and attitude mode"),("knowledge-sling-scale.html","Taring the sling scale"),("knowledge.html","Knowledge Hub")]
+)
+
+article_page(
+"knowledge-attitude-mode.html",
+"Knowledge Hub / Safety",
+"GPS loss and attitude mode",
+"If the aircraft loses GPS and drops into attitude mode, steady it gently, climb into clear air, and do not use one-button return-to-home.",
+f"How to recognise attitude mode after GPS is lost, and the steps to land safely.",
+f'''
+<p class="lead">In attitude mode, GPS and visual positioning are no longer available. The aircraft still holds its height and stays level, but it cannot hold its position, so wind and momentum make it drift.</p>
+
+<h2>What changes in attitude mode</h2>
+<p>Obstacle avoidance, one-button return-to-home, and follow modes stop working. Rough stick inputs can send the aircraft farther off course. On a heavy aircraft carrying a load, losing control is costly.</p>
+<p>GPS is often lost near tall buildings, canyons, bridges, large trees, elevated structures, or power lines, where the signal is blocked or disturbed.</p>
+
+<h2>Four steps</h2>
+<ol class="step-list">
+<li>Stay calm and do not slam the sticks. Use gentle opposite input to stop the drift and steady the aircraft.</li>
+<li>Climb slowly into clear air and move away from lines, trees, and buildings. GPS may return.</li>
+<li>Do not press one-button return-to-home. It does not work in attitude mode, and extra inputs can make the aircraft fly farther away.</li>
+<li>If GPS does not return, do not continue into a complex area. Keep the nose pointing forward, choose an open, clear spot, and land slowly by hand.</li>
+</ol>
+<p>Practise the sequence before it is needed: stabilize, climb, do not use return-to-home, and land in the open.</p>
+<p class="related-line">Related: <a href="knowledge-rtk-gps.html">RTK and GPS for sling work</a>, <a href="knowledge-flight-safety.html">Flight safety and return-to-home</a>.</p>
+''',
+[("knowledge-rtk-gps.html","RTK and GPS"),("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge.html","Knowledge Hub")]
+)
+
+article_page(
+"knowledge-batteries.html",
+"Knowledge Hub / Maintenance",
+"Batteries: storage, indicator lights, and low charge",
+"Most storage damage comes from leaving a pack too empty. Read the indicator lights before deciding a pack has failed, and turn back before the charge is low.",
+f"Battery storage, an English table of indicator-light patterns, and low-battery thresholds for KF-150 series field practice, with a note to check the {P} manual.",
+f'''
+<p class="lead">Heavy-lift batteries are often damaged in storage rather than in flight. A pack left nearly empty can fall into a locked state, and a deeply discharged pack can be permanently damaged.</p>
+{SERIES_NOTE}
+
+<h2>Storage</h2>
+<p>Lithium batteries slowly lose charge even when switched off. Field experience with the KF-150 series puts that self-discharge at about 2–5% a month. If a pack is stored below about 10%, the cells can fall to 2.5 V or lower within months. The battery management system may then lock the pack in sleep mode, so it will not turn on or charge.</p>
+<p>At very low voltage, the cells can be damaged internally, which can lead to swelling, higher internal resistance, and permanent loss of capacity.</p>
+<ul class="check-list">
+<li>If a pack will be unused for more than 10 days, store it at 40–60% charge. About 60%, shown as 3 bars, is about 3.8–3.85 V per cell in this field experience.</li>
+<li>Do not store a pack full, and do not store it empty.</li>
+<li>Check stored packs every 1–2 months. If a pack is under 30%, top it up to 50–60%.</li>
+<li>Every 3 months, do a full charge and discharge, then bring the pack down to about 65% before storing it again.</li>
+<li>Store packs at 15–25 °C in a dry, ventilated place, away from sun and heat.</li>
+<li>Do not leave packs in a vehicle. A closed vehicle in summer can exceed 60 °C.</li>
+<li>For long storage, take the batteries out of the aircraft so standby drain does not empty them.</li>
+</ul>
+
+<h2>If a pack will not charge</h2>
+<p>Do not force a pack that will not charge. A mild sleep state, where the voltage is still in a safe range and there is no swelling, leakage, or damage, may recover with a normal recharge.</p>
+<p>Severe starvation is different: cells under 1.5 V, swelling, or a voltage difference between cells of more than 1 V. That is hardware damage. Do not force it, because of the fire risk. Leave recovery to qualified service people, and do not open the pack.</p>
+
+<h2>Charging</h2>
+<ul class="check-list">
+<li>Use the original charger. A third-party charger can communicate poorly with the battery management system and increase imbalance between cells.</li>
+<li>Charge only between 5 °C and 40 °C.</li>
+<li>In winter, let a cold pack warm above 5 °C before charging. Field experience suggests allowing 20–30 minutes.</li>
+<li>In summer, let a pack cool after it has been in the sun.</li>
+<li>Do not leave heavy-lift packs charging unattended overnight.</li>
+</ul>
+<p>In cold weather, keep packs warm until use, and do not charge a pack that is still cold or still hot from flight. See <a href="knowledge-weather.html">Weather and flying in rain</a>.</p>
+
+<h2>Indicator lights</h2>
+<p>The four indicator lights show charging and faults. A flashing pack is not necessarily worn out. Light 1 is the light next to the power button, and lights 2, 3, and 4 continue to the left. Note which light is flashing and whether it flashes 2 or 3 times per second.</p>
+<div class="table-wrap"><table class="light-table">
+<thead><tr><th>Light pattern</th><th>Meaning</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Lights running one after another</td><td>Normal charging. A faster sequence means faster charging.</td><td>No action needed.</td></tr>
+<tr><td>One light flashing on its own</td><td>Battery protection has tripped.</td><td>Use the position and flash rate in the rows below.</td></tr>
+<tr><td>Light 2, 2 flashes per second</td><td>Charging current too high.</td><td>Try a compatible charger and power cable first.</td></tr>
+<tr><td>Light 2, 3 flashes per second</td><td>Charging short circuit or internal communication fault.</td><td>If it still flashes 3 times per second, send the pack for service.</td></tr>
+<tr><td>Light 3, 2 flashes per second</td><td>Overcharge, or pack voltage high.</td><td>Put the pack in the aircraft, power on, and discharge to one bar, then recharge.</td></tr>
+<tr><td>Light 3, 3 flashes per second</td><td>Charger output voltage too high.</td><td>Put the pack in the aircraft, power on, and discharge to one bar, then recharge.</td></tr>
+<tr><td>Light 4, 2 flashes per second</td><td>Too cold.</td><td>In winter, warm the pack before charging.</td></tr>
+<tr><td>Light 4, 3 flashes per second</td><td>Too hot.</td><td>Do not charge a hot pack straight after landing. Let it rest 10–20 minutes.</td></tr>
+<tr><td>All 4 lights flashing fast</td><td>Pack is damaged.</td><td>Send it for service. Do not try to repair it yourself.</td></tr>
+<tr><td>Lights 2 and 3 solid</td><td>Firmware update failed.</td><td>Charge above 75% and try the update again.</td></tr>
+<tr><td>Lights 3 and 4 flash 3 times, turn off, and repeat</td><td>Communication fault.</td><td>Reseat the connector. If it continues, send the pack for service.</td></tr>
+</tbody>
+</table></div>
+<p>Do not force-charge a faulty pack, and do not fly with one.</p>
+
+<h2>Low battery in flight</h2>
+<p>Start each flight with full batteries, estimate the distance, and keep enough charge for the trip out and back.</p>
+<ul class="check-list">
+<li>At 30%, prepare to return.</li>
+<li>At 20%, return immediately. Do not continue the task.</li>
+<li>Below 5%, the aircraft starts a forced landing wherever it is, which may be a road, a crowd, forest, or water.</li>
+</ul>
+<p>Plan the return while there is still a margin. Running a pack down to a forced landing risks the aircraft and anyone below it. A single deep over-discharge can also ruin a pack.</p>
+<p class="related-line">Related: <a href="knowledge-weather.html">Weather and flying in rain</a>, <a href="support.html#parts">Parts</a>.</p>
+''',
+[("knowledge-weather.html","Weather and flying in rain"),("knowledge-calibration.html","Flight controller calibration"),("knowledge.html","Knowledge Hub")]
+)
+
+article_page(
+"knowledge-sling-scale.html",
+"Knowledge Hub / Lift planning",
+"Taring the sling scale",
+"If weighed loads and trip counts do not match the records, the cause is often the tare, not the scale.",
+f"Ground tare, rigging tare, and the empty airborne check for the sling weighing system.",
+f'''
+<p class="lead">The rope, hook, and basket all weigh something. If the empty reading is not zero, that extra weight is added to every trip and the totals drift away from the records.</p>
+
+<h2>Ground tare first</h2>
+<p>Set the aircraft level on the ground. Let the rope hang freely and straight down, with nothing pressing on it and nothing attached. Then tare the scale. The reading must be zero.</p>
+
+<h2>Rigging tare as the backup</h2>
+<p>Before takeoff, the empty basket and rigging weight can be entered manually, or one empty hover can be used so the aircraft learns that weight. The rigging weight is then removed from the load reading.</p>
+
+<h2>Check again once airborne</h2>
+<p>After a ground tare, look at the empty reading again when the aircraft is airborne. If it is not zero, tare again before starting work.</p>
+<p>The working order is: ground tare first, rigging tare as the backup, confirm a zero reading with nothing on the hook, then start work. Weights and trip counts then have a better chance of matching the records.</p>
+<p class="related-line">Related: <a href="knowledge-rtk-gps.html">RTK and GPS for sling work</a>, <a href="knowledge-calibration.html">Flight controller calibration</a>.</p>
+''',
+[("knowledge-rtk-gps.html","RTK and GPS"),("knowledge-calibration.html","Flight controller calibration"),("knowledge.html","Knowledge Hub")]
+)
+
+article_page(
+"knowledge-insurance.html",
+"Knowledge Hub / Ownership",
+"Insurance and crash claims",
+"Liability cover and hull cover are separate. Read the policy before a loss, and preserve evidence after one.",
+"Third-party liability and hull insurance, policy terms to check, and what to keep after a crash.",
+f'''
+<p class="lead">Buying insurance does not mean every crash is paid. The type of cover, the policy terms, and what happens after the accident all affect a claim.</p>
+
+<h2>Two kinds of cover</h2>
+<p>Third-party liability insurance covers injury to people and damage to vehicles and property. Hull insurance covers the aircraft and its equipment, such as a camera or payload. They are bought separately, so one does not replace the other.</p>
+
+<h2>What to check in the policy</h2>
+<ul class="check-list">
+<li>The coverage limits.</li>
+<li>The deductible.</li>
+<li>Whether repairs must be done by the manufacturer or an approved shop.</li>
+<li>Whether uncertified third-party accessories or modifications can void a claim. In one reported case, an aircraft crashed with a large value of added equipment, including a thermal camera, a spotlight, and an adapter board, and the claim was denied.</li>
+</ul>
+
+<h2>After a crash</h2>
+<ul class="check-list">
+<li>Save the flight logs, and take photos and video of the scene.</li>
+<li>Report the loss to the insurer promptly.</li>
+<li>Do not dismantle or repair the aircraft before the insurer has assessed it.</li>
+</ul>
+<p>This is general information, not insurance advice. Ask the insurer what the policy requires.</p>
+<p class="related-line">Related: <a href="support.html#warranty">Warranty</a>, <a href="knowledge.html">Knowledge Hub</a>.</p>
+''',
+[("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge.html","Knowledge Hub")]
+)
+
+article_page(
+"knowledge-rope-drops.html",
+"Knowledge Hub / Operations",
+"Emergency rope and equipment drops",
+"Dropping a rope or equipment to a crew is not the same as ordinary sling work. It is not a way to carry a person.",
+"Using a heavy-lift drone to drop rope or equipment to people on the ground, and why carrying a person is not permitted in Canada.",
+f'''
+<p class="lead">An emergency drop of rope or equipment leaves much less room for error than a normal sling delivery. Plan it as its own task, with the crew briefed and the drop point clear.</p>
+
+<h2>Rope or equipment only</h2>
+<p>Carrying a person on a drone is not permitted in Canada. Do not use the aircraft to lift, lower, or carry anyone. A drop is limited to rope or equipment delivered to people who are already on the ground.</p>
+
+<h2>Planning the drop</h2>
+<ul class="check-list">
+<li>Choose a drop point that is clear of people, power lines, and structures, and keep the crew away from it until the item is released and the aircraft has moved off.</li>
+<li>Use a rope or equipment setup intended for the aircraft, and follow the manual for attaching and releasing it.</li>
+<li>Check the return-to-home settings, the battery, the weather, and the video link before the flight, as for any other lift.</li>
+<li>Keep ground crew at least 10 m from the unloading point.</li>
+</ul>
+
+{CANADA_RULES}
+<p class="related-line">Related: <a href="knowledge-flight-safety.html">Flight safety and return-to-home</a>, <a href="industries.html#wildfire">Wildfire support</a>.</p>
+''',
+[("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge.html","Knowledge Hub")]
+)
+
 knowledge_items = [
-("getting-started","Getting started",f"An introduction to the {P}, its transport system, and what to consider before using it. Full guides will be added here.",link("kf-150pro.html",f"Explore the {P}")),
+("getting-started","Getting started",f"An introduction to the {P}, its transport system, and what to consider before using it.",link("kf-150pro.html",f"Explore the {P}") + guide_links([("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge-calibration.html","Flight controller calibration")])),
 ("transport-canada","Transport Canada rules and the SFOC process","In Canada, flying an aircraft with a total weight over 150 kg requires a Transport Canada Special Flight Operations Certificate (SFOC). A Transport Canada SFOC-RPAS provides permission for medium or high-complexity special drone flight operations. A more detailed guide will be added here.",f'<a class="textlink" href="{TC_MEDIUM}">Transport Canada permission guidance →</a>'),
-("lift-planning","Lift planning and safety","Future guides will cover load weight, altitude, terrain, weather, and work-area safety. Detailed lift planning guidance will be added here.",link("specs.html#altitude","View payload and altitude limits")),
-("maintenance","Maintenance and batteries","This category will cover inspecting the aircraft, maintenance, and charging and storing batteries. These guides will be added here.",link("support.html#repairs","Repairs &amp; service")),
+("lift-planning","Lift planning and safety","Plan the load, the site, the weather, and the people working nearby before a lift.",link("specs.html#altitude","View payload and altitude limits") + guide_links([("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge-weather.html","Weather and flying in rain"),("knowledge-video-link.html","Video link range"),("knowledge-rtk-gps.html","RTK and GPS for sling work"),("knowledge-attitude-mode.html","GPS loss and attitude mode"),("knowledge-sling-scale.html","Taring the sling scale"),("knowledge-rope-drops.html","Emergency rope and equipment drops")])),
+("maintenance","Maintenance and batteries","Calibration, battery storage, indicator lights, and low-charge limits.",link("support.html#repairs","Repairs &amp; service") + guide_links([("knowledge-calibration.html","Flight controller calibration"),("knowledge-batteries.html","Batteries: storage, indicator lights, and low charge")])),
 ("firefighting","Firefighting use","Future articles will describe water bucket use for initial attack and hot-spot work, and carrying hose, pumps, and gear to fire crews. Contact us to discuss available equipment.",link("kf-150pro.html#firefighting","Firefighting support")),
-("faqs","FAQs","Short answers to common questions about the aircraft, buying from "+B+" or a dealer, and getting support. More questions will be added here.",link("knowledge.html#faq-list","Read common questions")),
+("faqs","FAQs","Short answers to common questions about the aircraft, buying from "+B+" or a dealer, and getting support. More questions will be added here.",link("knowledge.html#faq-list","Read common questions") + guide_links([("knowledge-insurance.html","Insurance and crash claims")])),
 ("manuals","Manuals and downloads","Manuals and downloadable documents are not yet available on this site. Contact "+B+" or your dealer to request documentation for your aircraft.",link("contact.html?interest=technical","Request documentation"))
 ]
 knowledge_cards = "".join(
@@ -655,6 +1015,7 @@ pages["knowledge.html"] = ("Knowledge Hub",f"Guides and information about the {P
 </div></div></section>
 {cta()}
 ''')
+
 
 for lang in ("en", "zh"):
  for filename,(title,description,body) in pages.items():
