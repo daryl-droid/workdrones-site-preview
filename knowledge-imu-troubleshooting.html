@@ -1,0 +1,99 @@
+<!doctype html>
+    <html lang="en-CA">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#08090b">
+    <title data-config-text="Shaking or drifting after IMU calibration | {{COMPANY_NAME}}">Shaking or drifting after IMU calibration | Work Drones Inc.</title>
+    <meta name="description" content="A calibration marked as successful does not rule out a mechanical, sensor, power, or positioning problem.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/config.js" defer></script>
+    <script src="js/site.js" defer></script>
+    <noscript><style>.nav{display:block;position:static}.header{position:relative}.submenu[hidden]{display:block!important}.navwrap{height:auto;flex-wrap:wrap;padding:12px 0}.page-hero{padding-top:50px}</style></noscript>
+    <link rel="alternate" hreflang="en" href="knowledge-imu-troubleshooting.html">
+<link rel="alternate" hreflang="zh-Hans" href="zh/knowledge-imu-troubleshooting.html">
+<link rel="alternate" hreflang="x-default" href="knowledge-imu-troubleshooting.html">
+</head>
+    <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header" id="header"><div class="navwrap">
+<a class="brand" href="index.html" aria-label="Work Drones Inc. home" data-config-aria-label="{{COMPANY_NAME}} home"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M5 12h30M20 12v9M9 12v17m22-17v17M9 29h22" fill="none" stroke="#f2b544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="11" r="4" fill="#f2b544" /><circle cx="32" cy="11" r="4" fill="#f2b544" /><path d="M15 23h10l-5 7z" fill="#f2b544" /></svg><span><span data-config="BRAND_NAME">Work Drones Inc.</span></span></a>
+<div class="header-tools"><div class="lang-switch" role="group" aria-label="Change language"><a href="knowledge-imu-troubleshooting.html" lang="en" hreflang="en" data-lang-switch aria-current="true">EN</a><span aria-hidden="true">/</span><a href="zh/knowledge-imu-troubleshooting.html" lang="zh-Hans" hreflang="zh-Hans" data-lang-switch>中文</a></div><button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">Menu</button></div>
+<ul class="nav" id="nav">
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-products">Products<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-products" hidden><a href="kf-150pro.html"><span data-config="PRODUCT_NAME">KF-150Pro</span></a><a href="specs.html">Specifications</a><a href="products.html">All products</a></div></li>
+<li><a href="industries.html">Applications</a></li>
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-dealers">Dealers<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-dealers" hidden><a href="dealers.html#find-a-dealer">Find a dealer</a><a href="dealers.html#become-a-dealer">Become a dealer</a></div></li>
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-support">Support<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-support" hidden><a href="support.html">Support overview</a><a href="support.html#repairs">Repairs &amp; service</a><a href="support.html#parts">Parts</a><a href="support.html#warranty">Warranty</a><a href="support.html#training">Training</a><a href="support.html#training-education">Training &amp; Education</a><a href="support.html#technical-support">Technical support</a></div></li>
+<li><a href="knowledge.html" aria-current="page">Knowledge Hub</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+<li class="nav-action"><a href="dealers.html#find-a-dealer">Find a dealer</a></li>
+</ul></div></header>
+    <main id="main">
+    
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Knowledge Hub / Maintenance</span><h1>Shaking or drifting after IMU calibration</h1><p class="lead">A calibration marked as successful does not rule out a mechanical, sensor, power, or positioning problem.</p><p class="crumb"><a href="knowledge.html">Knowledge Hub</a></p></div></section>
+<section class="section article-section"><div class="wrap article-layout">
+<article class="article-body">
+
+<p class="lead">The inertial measurement unit (IMU) combines a gyroscope and an accelerometer to measure the aircraft's attitude. It sends that data to the flight controller. Positioning relies mainly on GPS, so a stable hover depends on more than the IMU alone.</p>
+<p>After power-up, the aircraft needs time to warm up and complete its self-check. If the static offset is beyond the limit for that aircraft model, the app will prompt for calibration. Calibration stores a new zero reference while the aircraft is stationary and level. It corrects an existing static offset. It cannot repair damaged hardware or correct a problem in the airframe, and repeating it without finding the cause wastes time and adds risk to the next lift.</p>
+<h2>Check the airframe and propellers first</h2>
+<p>With the aircraft powered off and the propellers completely stopped, inspect the frame, arms, motor mounts, and propellers. Look for bending, cracks, chips, loose parts, and other damage. Gently check each propeller as described in the manual. If it moves excessively or can be pulled loose, its mounting needs attention.</p>
+<p>A chipped, cracked, or bent propeller can be out of balance and cause vibration. Replace visibly damaged parts promptly rather than carrying a load with them. A structural failure during a lift can cost far more than a replacement part. If the airframe itself is bent, the aircraft's physical reference is no longer correct, and it may still tilt or drift after calibration.</p>
+<h2>Look at the IMU mounting and the IMU itself</h2>
+<p>The IMU sits on vibration-damping mounts that keep motor and airframe vibration away from the sensor. If the damping material cracks, separates from its mounting, or becomes deformed, vibration reaches the sensor as soon as the motors run. The readings can jump, and the aircraft may drift or shake.</p>
+<p>A fall or hard impact can damage the IMU, its solder joints, or the circuit board. Some of these faults do not appear during a stationary calibration and show up only when the aircraft vibrates. After an impact, or if vibration continues despite a sound airframe, have the aircraft checked before lifting a load.</p>
+<h2>Consider power supply and temperature</h2>
+<p>An unstable power supply can cause random jumps in IMU readings and occasional error messages.</p>
+<p>Changes in temperature also affect these sensors. Poor heat dissipation, a rapid temperature change, or insufficient warm-up can shift the sensor's zero point and make an earlier calibration unreliable. Check the battery and power connections, and allow the aircraft to warm up as the manual describes.</p>
+<h2>Rule out compass and GPS problems</h2>
+<p>Drifting is not always caused by the IMU. Compass interference, a compass fault, loss of GPS signal, or abnormal data in the flight controller can produce similar symptoms. Check these systems separately.</p>
+<h2>Calibrate in suitable conditions</h2>
+<ul class="check-list">
+<li>Choose a flat, firm surface with no vibration.</li>
+<li>Avoid direct sunlight, high heat, and large changes in temperature.</li>
+<li>Keep away from strong electronic or magnetic interference.</li>
+<li>Wait until the aircraft has finished warming up, then follow the manual.</li>
+</ul>
+<p>A calibration performed in poor conditions can store an incorrect reference even when the app reports success. Another calibration in the same conditions can make the aircraft harder to fly.</p>
+<h2>Recommended troubleshooting order</h2>
+<ol class="step-list">
+<li>Note whether the calibration itself failed or whether the problem appeared in flight after a successful calibration.</li>
+<li>Inspect the mechanical structure, propellers, and IMU vibration damping.</li>
+<li>Check the IMU and its power supply.</li>
+<li>Check the compass, GPS, and other sensors for faults or interference.</li>
+</ol>
+<p>If the aircraft continues to shake, drift, or report errors, do not start a loaded flight. Have the problem corrected first. Before resuming work with a slung load, carry out a short unloaded hover check, with the safety zones around the aircraft and the flight area kept free of people.</p>
+<h2>Rules in Canada</h2>
+<p>Under the Canadian Aviation Regulations, no one may operate a drone recklessly or negligently in a way that endangers, or is likely to endanger, aviation safety or any person. Do not fly an aircraft that has a known fault affecting safe flight. Follow the manufacturer's instructions and maintain the aircraft as required. Drone operations in Canada fall under Part IX of the Canadian Aviation Regulations, and an aircraft with a total weight over 150 kg needs a Transport Canada Special Flight Operations Certificate (SFOC).</p>
+<p><a class="textlink" href="https://tc.canada.ca/en/aviation/drone-safety/drone-pilot-licensing/get-permission-special-drone-operations">Transport Canada: Get permission for special drone operations<span aria-hidden="true">→</span></a></p>
+<p class="related-line">Related: <a href="knowledge-calibration.html">Flight controller calibration</a>, <a href="knowledge-attitude-mode.html">GPS loss and attitude mode</a>, <a href="knowledge-flight-safety.html">Flight safety and return-to-home</a>.</p>
+
+</article>
+<aside class="article-side reveal"><h2>More guides</h2><ul class="guide-links"><li><a href="knowledge-calibration.html">Flight controller calibration</a></li><li><a href="knowledge-attitude-mode.html">GPS loss and attitude mode</a></li><li><a href="knowledge-flight-safety.html">Flight safety and return-to-home</a></li><li><a href="knowledge.html">Knowledge Hub</a></li></ul><p><a class="textlink" href="knowledge.html">Back to the Knowledge Hub<span aria-hidden="true">→</span></a></p></aside>
+</div></section>
+<section class="cta"><div class="wrap cta-box reveal">
+<span class="eyebrow"><span data-config="BRAND_NAME">Work Drones Inc.</span> / Canada</span>
+<h2>Bring heavy lifting closer to home.</h2>
+<p>Talk to <span data-config="BRAND_NAME">Work Drones Inc.</span> directly or find an authorized Canadian dealer to see the <span data-config="PRODUCT_NAME">KF-150Pro</span><span class="eos">.</span> You can also ask us about representing the <span data-config="PRODUCT_LINE">KF</span> line in your region.</p>
+<div class="actions"><a class="btn primary" href="contact.html?interest=sales">Contact sales<span aria-hidden="true">↗</span></a><a class="btn ghost" href="dealers.html#find-a-dealer">Find a dealer</a><a class="btn ghost" href="dealers.html#become-a-dealer">Become a dealer</a></div>
+</div></section>
+
+    </main>
+    <footer><div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="index.html"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M5 12h30M20 12v9M9 12v17m22-17v17M9 29h22" fill="none" stroke="#f2b544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="11" r="4" fill="#f2b544" /><circle cx="32" cy="11" r="4" fill="#f2b544" /><path d="M15 23h10l-5 7z" fill="#f2b544" /></svg><span><span data-config="BRAND_NAME">Work Drones Inc.</span></span></a>
+<p><span data-config="COMPANY_NAME">Work Drones Inc.</span> is the Canadian distributor of the <span data-config="MANUFACTURER">Zhongce Aviation</span> <span data-config="PRODUCT_LINE">KF</span> line. Aircraft are sold directly by <span data-config="COMPANY_NAME">Work Drones Inc.</span> and through authorized Canadian dealers.</p>
+<p><a href="mailto:sales@westernworkdrones.ca" data-config-href="mailto:{{CONTACT_EMAIL}}"><span data-config="CONTACT_EMAIL">sales@westernworkdrones.ca</span></a></p></div>
+<div><h3>Products</h3><ul><li><a href="kf-150pro.html"><span data-config="PRODUCT_NAME">KF-150Pro</span></a></li><li><a href="specs.html">Specifications</a></li><li><a href="products.html">All products</a></li><li><a href="industries.html">Applications</a></li></ul></div>
+<div><h3>Dealers</h3><ul><li><a href="dealers.html#find-a-dealer">Find a dealer</a></li><li><a href="dealers.html#become-a-dealer">Become a dealer</a></li><li><a href="contact.html?interest=demo">Book a Demo</a></li></ul></div>
+<div><h3>Support</h3><ul><li><a href="support.html#repairs">Repairs &amp; service</a></li><li><a href="support.html#parts">Parts</a></li><li><a href="support.html#warranty">Warranty</a></li><li><a href="support.html#training">Training</a></li><li><a href="support.html#training-education">Training &amp; Education</a></li><li><a href="support.html#technical-support">Technical support</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="knowledge.html">Knowledge Hub</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="contact.html#vision">Tell us your vision</a></li></ul></div>
+</div>
+<div class="footer-bottom"><span>© <span id="yr">2026</span> <span data-config="COMPANY_NAME">Work Drones Inc.</span></span><span>In Canada, flights with an aircraft over 150 kg total weight require a Transport Canada Special Flight Operations Certificate (SFOC). Authorized dealers can help with the application.</span></div>
+</div></footer>
+    </body>
+    </html>
+    

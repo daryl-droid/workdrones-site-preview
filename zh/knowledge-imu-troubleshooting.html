@@ -1,0 +1,99 @@
+<!doctype html>
+    <html lang="zh-Hans">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#08090b">
+    <title data-config-text="IMU 校准后仍然晃动或漂移 | {{COMPANY_NAME}}">IMU 校准后仍然晃动或漂移 | Work Drones Inc.</title>
+    <meta name="description" content="校准显示成功，并不代表可以排除机械结构、传感器、供电或定位方面的问题。">
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/site.css">
+    <script src="../js/config.js" defer></script>
+    <script src="../js/site.js" defer></script>
+    <noscript><style>.nav{display:block;position:static}.header{position:relative}.submenu[hidden]{display:block!important}.navwrap{height:auto;flex-wrap:wrap;padding:12px 0}.page-hero{padding-top:50px}</style></noscript>
+    <link rel="alternate" hreflang="en" href="../knowledge-imu-troubleshooting.html">
+<link rel="alternate" hreflang="zh-Hans" href="knowledge-imu-troubleshooting.html">
+<link rel="alternate" hreflang="x-default" href="../knowledge-imu-troubleshooting.html">
+</head>
+    <body>
+    <a class="skip" href="#main">跳至主要内容</a>
+    <header class="header" id="header"><div class="navwrap">
+<a class="brand" href="index.html" aria-label="Work Drones Inc.首页" data-config-aria-label="{{COMPANY_NAME}}首页"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M5 12h30M20 12v9M9 12v17m22-17v17M9 29h22" fill="none" stroke="#f2b544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="11" r="4" fill="#f2b544" /><circle cx="32" cy="11" r="4" fill="#f2b544" /><path d="M15 23h10l-5 7z" fill="#f2b544" /></svg><span><span data-config="BRAND_NAME">Work Drones Inc.</span></span></a>
+<div class="header-tools"><div class="lang-switch" role="group" aria-label="切换语言"><a href="../knowledge-imu-troubleshooting.html" lang="en" hreflang="en" data-lang-switch>EN</a><span aria-hidden="true">/</span><a href="knowledge-imu-troubleshooting.html" lang="zh-Hans" hreflang="zh-Hans" data-lang-switch aria-current="true">中文</a></div><button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false">菜单</button></div>
+<ul class="nav" id="nav">
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-products">产品<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-products" hidden><a href="kf-150pro.html"><span data-config="PRODUCT_NAME">KF-150Pro</span></a><a href="specs.html">技术规格</a><a href="products.html">全部产品</a></div></li>
+<li><a href="industries.html">应用场景</a></li>
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-dealers">经销商<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-dealers" hidden><a href="dealers.html#find-a-dealer">查找经销商</a><a href="dealers.html#become-a-dealer">成为经销商</a></div></li>
+<li class="has-menu"><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-support">售后支持<span class="chev" aria-hidden="true">▼</span></button><div class="submenu" id="menu-support" hidden><a href="support.html">支持概览</a><a href="support.html#repairs">维修与保养</a><a href="support.html#parts">零部件</a><a href="support.html#warranty">保修</a><a href="support.html#training">培训</a><a href="support.html#training-education">培训与教育</a><a href="support.html#technical-support">技术支持</a></div></li>
+<li><a href="knowledge.html" aria-current="page">知识中心</a></li>
+<li><a href="about.html">关于我们</a></li>
+<li><a href="contact.html">联系我们</a></li>
+<li class="nav-action"><a href="dealers.html#find-a-dealer">查找经销商</a></li>
+</ul></div></header>
+    <main id="main">
+    
+<section class="page-hero"><div class="wrap"><span class="eyebrow">知识中心 / 维护</span><h1>IMU 校准后仍然晃动或漂移</h1><p class="lead">校准显示成功，并不代表可以排除机械结构、传感器、供电或定位方面的问题。</p><p class="crumb"><a href="knowledge.html">知识中心</a></p></div></section>
+<section class="section article-section"><div class="wrap article-layout">
+<article class="article-body">
+
+<p class="lead">惯性测量单元（IMU）由陀螺仪和加速度计组成，用于测量飞行器的姿态，并把数据传给飞控。定位主要依靠 GPS，因此稳定悬停不仅取决于 IMU。</p>
+<p>开机后，飞行器需要预热并完成自检。如果静态偏移超过该机型的限值，应用会提示校准。校准会在飞行器静止、水平的状态下写入新的零点基准，用于修正当时的静态偏差。校准无法修复损坏的硬件，也无法纠正机身结构问题。没有找到原因就反复校准，既浪费时间，也会增加下一次吊运的风险。</p>
+<h2>先检查机身和螺旋桨</h2>
+<p>在飞行器断电、螺旋桨完全停止后，检查机架、机臂、电机座和螺旋桨，查看是否有弯曲、裂纹、缺口、松动或其他损伤。按照手册轻轻检查每片螺旋桨。如果晃动过大或能被拉脱，说明固定部位需要处理。</p>
+<p>有缺口、裂纹或弯曲的螺旋桨可能失去平衡并引起振动。发现明显损坏的部件应及时更换，不要带病吊运。吊运过程中发生结构故障，损失可能远大于更换一个部件的成本。如果机身本身已经变形，飞行器的物理基准就不正确，校准后仍可能倾斜或漂移。</p>
+<h2>检查 IMU 的安装和 IMU 本身</h2>
+<p>IMU 安装在减震件上，减震件可隔离电机和机身传来的振动。减震材料开裂、脱胶或变形后，电机一转动，振动就会传到传感器。传感器数据可能跳动，飞行器也可能漂移或晃动。</p>
+<p>摔落或受到较重撞击可能损坏 IMU、焊点或电路板。有些故障在静止校准时不会出现，只有飞行器振动时才会显现。发生撞击后，或机身完好但仍持续振动时，应先检查飞行器，再进行吊运。</p>
+<h2>考虑供电和温度</h2>
+<p>供电不稳定可能导致 IMU 数据随机跳动，并偶尔报错。</p>
+<p>温度变化也会影响这类传感器。散热不良、温度快速变化或预热不足，都可能导致传感器零点偏移，使之前的校准不再可靠。检查电池和供电连接，并按照手册让飞行器完成预热。</p>
+<h2>排除罗盘和 GPS 问题</h2>
+<p>漂移不一定是 IMU 引起的。罗盘干扰、罗盘故障、GPS 信号丢失或飞控数据处理异常，都可能产生类似症状。应分别检查这些系统。</p>
+<h2>在合适的条件下校准</h2>
+<ul class="check-list">
+<li>选择平坦、稳固且没有振动的表面。</li>
+<li>避开阳光直射、高温和温度变化较大的环境。</li>
+<li>远离强烈的电子干扰或磁干扰。</li>
+<li>等飞行器预热完成后，再按照手册操作。</li>
+</ul>
+<p>在不合适的条件下校准，即使应用显示成功，保存下来的基准也可能是错误的。在相同条件下再次校准，可能让飞行器更难操控。</p>
+<h2>建议的排查顺序</h2>
+<ol class="step-list">
+<li>先确认是校准本身失败，还是校准成功后在飞行中出现问题。</li>
+<li>检查机械结构、螺旋桨和 IMU 减震件。</li>
+<li>检查 IMU 及其供电。</li>
+<li>检查罗盘、GPS 和其他传感器是否存在故障或受到干扰。</li>
+</ol>
+<p>如果飞行器持续晃动、漂移或报错，不要开始带载飞行，应先排除故障。恢复吊运前，先进行一次短时间的空载悬停检查，并确保飞行器和飞行区域周围的安全区内没有人员。</p>
+<h2>加拿大的规定</h2>
+<p>根据《加拿大航空条例》，任何人不得以鲁莽或疏忽的方式操作无人机，从而危及或可能危及航空安全或任何人的安全。不要操作已知存在影响飞行安全故障的飞行器。应遵循制造商的说明，并按要求维护飞行器。加拿大的无人机运行受《加拿大航空条例》第 IX 部分约束；总重量超过 150 公斤的飞行器需要加拿大交通部颁发的特殊飞行运行证书（SFOC）。</p>
+<p><a class="textlink" href="https://tc.canada.ca/en/aviation/drone-safety/drone-pilot-licensing/get-permission-special-drone-operations">加拿大交通部：申请特殊无人机运行许可<span aria-hidden="true">→</span></a></p>
+<p class="related-line">相关内容： <a href="knowledge-calibration.html">飞控校准</a>, <a href="knowledge-attitude-mode.html">GPS 丢失与姿态模式</a>, <a href="knowledge-flight-safety.html">飞行安全与返航</a>.</p>
+
+</article>
+<aside class="article-side reveal"><h2>更多指南</h2><ul class="guide-links"><li><a href="knowledge-calibration.html">飞控校准</a></li><li><a href="knowledge-attitude-mode.html">GPS 丢失与姿态模式</a></li><li><a href="knowledge-flight-safety.html">飞行安全与返航</a></li><li><a href="knowledge.html">知识中心</a></li></ul><p><a class="textlink" href="knowledge.html">返回知识中心<span aria-hidden="true">→</span></a></p></aside>
+</div></section>
+<section class="cta"><div class="wrap cta-box reveal">
+<span class="eyebrow"><span data-config="BRAND_NAME">Work Drones Inc.</span> / 加拿大</span>
+<h2>让重载飞行走进您的身边。</h2>
+<p>直接联系<span data-config="BRAND_NAME">Work Drones Inc.</span>，或查找加拿大授权经销商，亲身体验 <span data-config="PRODUCT_NAME">KF-150Pro</span>。如希望在您所在地区代理 <span data-config="PRODUCT_LINE">KF</span>系列产品，也欢迎咨询我们。</p>
+<div class="actions"><a class="btn primary" href="contact.html?interest=sales">联系销售<span aria-hidden="true">↗</span></a><a class="btn ghost" href="dealers.html#find-a-dealer">查找经销商</a><a class="btn ghost" href="dealers.html#become-a-dealer">成为经销商</a></div>
+</div></section>
+
+    </main>
+    <footer><div class="wrap">
+<div class="footer-grid">
+<div class="footer-brand"><a class="brand" href="index.html"><svg viewbox="0 0 40 40" aria-hidden="true"><path d="M5 12h30M20 12v9M9 12v17m22-17v17M9 29h22" fill="none" stroke="#f2b544" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="8" cy="11" r="4" fill="#f2b544" /><circle cx="32" cy="11" r="4" fill="#f2b544" /><path d="M15 23h10l-5 7z" fill="#f2b544" /></svg><span><span data-config="BRAND_NAME">Work Drones Inc.</span></span></a>
+<p><span data-config="COMPANY_NAME">Work Drones Inc.</span>是<span data-config="MANUFACTURER">Zhongce Aviation</span> <span data-config="PRODUCT_LINE">KF</span>系列产品的加拿大分销商。飞行器由<span data-config="COMPANY_NAME">Work Drones Inc.</span>直接销售，并通过加拿大授权经销商销售。</p>
+<p><a href="mailto:sales@westernworkdrones.ca" data-config-href="mailto:{{CONTACT_EMAIL}}"><span data-config="CONTACT_EMAIL">sales@westernworkdrones.ca</span></a></p></div>
+<div><h3>产品</h3><ul><li><a href="kf-150pro.html"><span data-config="PRODUCT_NAME">KF-150Pro</span></a></li><li><a href="specs.html">技术规格</a></li><li><a href="products.html">全部产品</a></li><li><a href="industries.html">应用场景</a></li></ul></div>
+<div><h3>经销商</h3><ul><li><a href="dealers.html#find-a-dealer">查找经销商</a></li><li><a href="dealers.html#become-a-dealer">成为经销商</a></li><li><a href="contact.html?interest=demo">预约演示</a></li></ul></div>
+<div><h3>售后支持</h3><ul><li><a href="support.html#repairs">维修与保养</a></li><li><a href="support.html#parts">零部件</a></li><li><a href="support.html#warranty">保修</a></li><li><a href="support.html#training">培训</a></li><li><a href="support.html#training-education">培训与教育</a></li><li><a href="support.html#technical-support">技术支持</a></li></ul></div>
+<div><h3>公司</h3><ul><li><a href="knowledge.html">知识中心</a></li><li><a href="about.html">关于我们</a></li><li><a href="contact.html">联系我们</a></li><li><a href="contact.html#vision">讲述您的需求</a></li></ul></div>
+</div>
+<div class="footer-bottom"><span>© <span id="yr">2026</span> <span data-config="COMPANY_NAME">Work Drones Inc.</span></span><span>在加拿大，飞行总重量超过 150 kg 的飞行器需要取得加拿大交通部（Transport Canada）颁发的特殊飞行作业证书（SFOC）。授权经销商可协助申请。</span></div>
+</div></footer>
+    </body>
+    </html>
+    

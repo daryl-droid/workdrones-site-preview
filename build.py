@@ -716,7 +716,7 @@ f'''
 <p>If drift continues after calibration, stop and have the aircraft checked before flying with a load.</p>
 <p class="related-line">Related: <a href="knowledge-flight-safety.html">Flight safety and return-to-home</a>, <a href="support.html#repairs">Repairs and service</a>.</p>
 ''',
-[("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge-sling-scale.html","Taring the sling scale"),("knowledge.html","Knowledge Hub")]
+[("knowledge-imu-troubleshooting.html","Shaking or drifting after IMU calibration"),("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge-sling-scale.html","Taring the sling scale"),("knowledge.html","Knowledge Hub")]
 )
 
 article_page(
@@ -984,11 +984,55 @@ f'''
 [("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge.html","Knowledge Hub")]
 )
 
+article_page(
+"knowledge-imu-troubleshooting.html",
+"Knowledge Hub / Maintenance",
+"Shaking or drifting after IMU calibration",
+"A calibration marked as successful does not rule out a mechanical, sensor, power, or positioning problem.",
+"A calibration marked as successful does not rule out a mechanical, sensor, power, or positioning problem.",
+f'''
+<p class="lead">The inertial measurement unit (IMU) combines a gyroscope and an accelerometer to measure the aircraft's attitude. It sends that data to the flight controller. Positioning relies mainly on GPS, so a stable hover depends on more than the IMU alone.</p>
+<p>After power-up, the aircraft needs time to warm up and complete its self-check. If the static offset is beyond the limit for that aircraft model, the app will prompt for calibration. Calibration stores a new zero reference while the aircraft is stationary and level. It corrects an existing static offset. It cannot repair damaged hardware or correct a problem in the airframe, and repeating it without finding the cause wastes time and adds risk to the next lift.</p>
+<h2>Check the airframe and propellers first</h2>
+<p>With the aircraft powered off and the propellers completely stopped, inspect the frame, arms, motor mounts, and propellers. Look for bending, cracks, chips, loose parts, and other damage. Gently check each propeller as described in the manual. If it moves excessively or can be pulled loose, its mounting needs attention.</p>
+<p>A chipped, cracked, or bent propeller can be out of balance and cause vibration. Replace visibly damaged parts promptly rather than carrying a load with them. A structural failure during a lift can cost far more than a replacement part. If the airframe itself is bent, the aircraft's physical reference is no longer correct, and it may still tilt or drift after calibration.</p>
+<h2>Look at the IMU mounting and the IMU itself</h2>
+<p>The IMU sits on vibration-damping mounts that keep motor and airframe vibration away from the sensor. If the damping material cracks, separates from its mounting, or becomes deformed, vibration reaches the sensor as soon as the motors run. The readings can jump, and the aircraft may drift or shake.</p>
+<p>A fall or hard impact can damage the IMU, its solder joints, or the circuit board. Some of these faults do not appear during a stationary calibration and show up only when the aircraft vibrates. After an impact, or if vibration continues despite a sound airframe, have the aircraft checked before lifting a load.</p>
+<h2>Consider power supply and temperature</h2>
+<p>An unstable power supply can cause random jumps in IMU readings and occasional error messages.</p>
+<p>Changes in temperature also affect these sensors. Poor heat dissipation, a rapid temperature change, or insufficient warm-up can shift the sensor's zero point and make an earlier calibration unreliable. Check the battery and power connections, and allow the aircraft to warm up as the manual describes.</p>
+<h2>Rule out compass and GPS problems</h2>
+<p>Drifting is not always caused by the IMU. Compass interference, a compass fault, loss of GPS signal, or abnormal data in the flight controller can produce similar symptoms. Check these systems separately.</p>
+<h2>Calibrate in suitable conditions</h2>
+<ul class="check-list">
+<li>Choose a flat, firm surface with no vibration.</li>
+<li>Avoid direct sunlight, high heat, and large changes in temperature.</li>
+<li>Keep away from strong electronic or magnetic interference.</li>
+<li>Wait until the aircraft has finished warming up, then follow the manual.</li>
+</ul>
+<p>A calibration performed in poor conditions can store an incorrect reference even when the app reports success. Another calibration in the same conditions can make the aircraft harder to fly.</p>
+<h2>Recommended troubleshooting order</h2>
+<ol class="step-list">
+<li>Note whether the calibration itself failed or whether the problem appeared in flight after a successful calibration.</li>
+<li>Inspect the mechanical structure, propellers, and IMU vibration damping.</li>
+<li>Check the IMU and its power supply.</li>
+<li>Check the compass, GPS, and other sensors for faults or interference.</li>
+</ol>
+<p>If the aircraft continues to shake, drift, or report errors, do not start a loaded flight. Have the problem corrected first. Before resuming work with a slung load, carry out a short unloaded hover check, with the safety zones around the aircraft and the flight area kept free of people.</p>
+<h2>Rules in Canada</h2>
+<p>Under the Canadian Aviation Regulations, no one may operate a drone recklessly or negligently in a way that endangers, or is likely to endanger, aviation safety or any person. Do not fly an aircraft that has a known fault affecting safe flight. Follow the manufacturer's instructions and maintain the aircraft as required. Drone operations in Canada fall under Part IX of the Canadian Aviation Regulations, and an aircraft with a total weight over 150 kg needs a Transport Canada Special Flight Operations Certificate (SFOC).</p>
+<p><a class="textlink" href="{TC_SPECIAL}">Transport Canada: Get permission for special drone operations<span aria-hidden="true">→</span></a></p>
+<p class="related-line">Related: <a href="knowledge-calibration.html">Flight controller calibration</a>, <a href="knowledge-attitude-mode.html">GPS loss and attitude mode</a>, <a href="knowledge-flight-safety.html">Flight safety and return-to-home</a>.</p>
+''',
+[('knowledge-calibration.html', 'Flight controller calibration'), ('knowledge-attitude-mode.html', 'GPS loss and attitude mode'), ('knowledge-flight-safety.html', 'Flight safety and return-to-home'), ('knowledge.html', 'Knowledge Hub')]
+)
+
 knowledge_items = [
 ("getting-started","Getting started",f"An introduction to the {P}, its transport system, and what to consider before using it.",link("kf-150pro.html",f"Explore the {P}") + guide_links([("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge-calibration.html","Flight controller calibration")])),
 ("transport-canada","Transport Canada rules and the SFOC process","In Canada, flying an aircraft with a total weight over 150 kg requires a Transport Canada Special Flight Operations Certificate (SFOC). A Transport Canada SFOC-RPAS provides permission for medium or high-complexity special drone flight operations. A more detailed guide will be added here.",f'<a class="textlink" href="{TC_MEDIUM}">Transport Canada permission guidance →</a>'),
 ("lift-planning","Lift planning and safety","Plan the load, the site, the weather, and the people working nearby before a lift.",link("specs.html#altitude","View payload and altitude limits") + guide_links([("knowledge-flight-safety.html","Flight safety and return-to-home"),("knowledge-weather.html","Weather and flying in rain"),("knowledge-video-link.html","Video link range"),("knowledge-rtk-gps.html","RTK and GPS for sling work"),("knowledge-attitude-mode.html","GPS loss and attitude mode"),("knowledge-sling-scale.html","Taring the sling scale"),("knowledge-rope-drops.html","Emergency rope and equipment drops")])),
-("maintenance","Maintenance and batteries","Calibration, battery storage, indicator lights, and low-charge limits.",link("support.html#repairs","Repairs &amp; service") + guide_links([("knowledge-calibration.html","Flight controller calibration"),("knowledge-batteries.html","Batteries: storage, indicator lights, and low charge")])),
+("maintenance","Maintenance and batteries","Calibration, battery storage, indicator lights, and low-charge limits.",link("support.html#repairs","Repairs &amp; service") + guide_links([("knowledge-calibration.html","Flight controller calibration"),("knowledge-imu-troubleshooting.html","Shaking or drifting after IMU calibration"),("knowledge-batteries.html","Batteries: storage, indicator lights, and low charge")])),
 ("firefighting","Firefighting use","Future articles will describe water bucket use for initial attack and hot-spot work, and carrying hose, pumps, and gear to fire crews. Contact us to discuss available equipment.",link("kf-150pro.html#firefighting","Firefighting support")),
 ("faqs","FAQs","Short answers to common questions about the aircraft, buying from "+B+" or a dealer, and getting support. More questions will be added here.",link("knowledge.html#faq-list","Read common questions") + guide_links([("knowledge-insurance.html","Insurance and crash claims")])),
 ("manuals","Manuals and downloads","Manuals and downloadable documents are not yet available on this site. Contact "+B+" or your dealer to request documentation for your aircraft.",link("contact.html?interest=technical","Request documentation"))
